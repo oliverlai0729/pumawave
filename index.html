@@ -166,6 +166,7 @@ body.tl .legend .key{opacity:0}
 .about details.res summary::-webkit-details-marker{display:none}
 .about .result{margin-top:8px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.05)}
 .about .result b{font-family:var(--mono);font-weight:500}
+.apage p{white-space:pre-line}
 .about .lead{font-family:var(--serif);font-size:19px;line-height:1.7;margin:10px 0 6px;opacity:1}
 .about .ask{font-family:var(--serif);font-size:17px;margin-top:18px;opacity:1}
 .about p+p{margin-top:10px}
@@ -291,6 +292,30 @@ body.voyaging #pvlist{display:none}
   .dtabs{padding:10px 14px 0}
 }
 @media (prefers-reduced-motion:reduce){.quote,.cta{transition:none}}
+
+/* phones: title on the left, ♪ and ☰ on the right; search and pages live in the menu */
+.mbar{display:none}
+@media (max-width:760px){
+  .top{padding:12px 14px 0}
+  .title{display:flex;flex-direction:column;padding-right:88px}
+  .title .k{order:3;font-size:10px;letter-spacing:.08em;margin-top:6px}
+  .title h1{font-size:min(20px,4.9vw);white-space:nowrap}
+  .title .sub{margin-top:4px}
+  .mbar{display:flex;position:fixed;top:10px;right:12px;gap:8px;z-index:5;pointer-events:auto;transition:opacity 1.4s ease .6s}
+  body.intro .mbar{opacity:0;pointer-events:none;transition-delay:0s}
+  .ib{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(var(--deep),.55);color:var(--ink);font-size:16px;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .ib[aria-pressed=false]{opacity:.5}
+  .ib[aria-expanded=true]{background:rgba(255,255,255,.18)}
+  .tools{position:fixed;top:56px;right:12px;left:auto;width:min(250px,calc(100vw - 24px));flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:10px;padding:12px;border-radius:16px;background:rgba(var(--deep),.94);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s,transform .25s,visibility 0s .25s;pointer-events:auto;z-index:5}
+  .tools.open{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .25s}
+  body.voyaging .tools.open{opacity:1;pointer-events:auto}
+  .search,.search:focus-within{flex:none;width:100%;padding:0 8px 0 12px;gap:8px;justify-content:flex-start;min-height:42px}
+  .search input,.search:focus-within input{width:auto;flex:1;opacity:1}
+  .tools nav{flex-direction:column;gap:6px;justify-content:stretch}
+  .tools nav .pill{width:100%;text-align:left;min-height:42px;font-size:14px;padding:0 14px}
+  #mus{display:none}
+  #reset{display:block}
+}
 </style>
 </head>
 <body class="intro">
@@ -299,6 +324,7 @@ body.voyaging #pvlist{display:none}
 <canvas id="cl" aria-hidden="true"></canvas>
 
 <div class="top">
+  <div class="mbar"><button class="ib" id="musM" type="button" aria-label="音樂" aria-pressed="true">♪</button><button class="ib" id="menuBtn" type="button" aria-label="選單" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
   <div class="title">
     <div class="k">2026 台北市長選舉・非官方影音回顧</div>
     <h1><button class="home" id="home" type="button" title="重新開場">最短的捷徑，就是繞遠路。</button></h1>
@@ -395,6 +421,8 @@ function parseCSV(t) {
 }
 const PERIOD = 64;   // every current turns at the same pace, so droplets of one stage stay lined up
 const DAY0 = Date.UTC(2026, 4, 13), dayOf = s => Math.round((Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) - DAY0) / 864e5);
+// fallback when data/about.txt can't be read (opening the file locally)
+let ABOUT_TXT = `# 為什麼做這個\n\n> 開票那一晚，民意交付了答案；隔天早上，城市一身冷汗醒來。\n\n（完整文字在 data/about.txt，上線後會自動讀取。）`;
 let VIDEOS = [], ORBITS = [], EVENTS = [], GROUPS = [], S = [], LASTDAY = 199, booted = false, PICKS = { voyage: [], quote: [], drop: [] }, RESULT = null, VBY = {};
 
 function init(v, o, ev, pk = []) {
@@ -427,6 +455,7 @@ async function load() {
   try {
     const [v, o, e] = await Promise.all(['videos', 'orbits', 'events'].map(n => fetch(`data/${n}.csv`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.text(); })));
     const pk = await fetch('data/picks.csv', { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').catch(() => '');
+    const ab = await fetch('data/about.txt', { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').catch(() => ''); if (ab.trim()) ABOUT_TXT = ab.replace(/\r/g, '');
     init(parseCSV(v), parseCSV(o), parseCSV(e), parseCSV(pk));
   } catch (_) { document.getElementById('loader').classList.add('on'); }
 }
@@ -483,10 +512,10 @@ function size() {
   const LDPR = Math.min(2, devicePixelRatio || 1);   // text layer stays sharp even when the sea drops to 1x
   [cv, cvb].forEach(c => { c.width = W * DPR; c.height = H * DPR; }); cl.width = W * LDPR; cl.height = H * LDPR;
   cx2.setTransform(DPR, 0, 0, DPR, 0, 0); cxl.setTransform(LDPR, 0, 0, LDPR, 0, 0);
-  CX = W / 2; CY = narrow ? H * .52 : H * .56;
-  R0 = narrow ? Math.min(W * .44, H * .42) : Math.min(W * .34, H * .56);
+  CX = W / 2; CY = narrow ? H * .49 : H * .56;
+  R0 = narrow ? Math.min(W * .4, H * .38) : Math.min(W * .34, H * .56);
   S.forEach(s => s.r = R0 * (.5 + s.i * .105));
-  const e0 = narrow ? 1.1 : .43, r0 = narrow ? .08 : .23, z0 = narrow ? 1 : .93;
+  const e0 = narrow ? .64 : .43, r0 = narrow ? .2 : .23, z0 = narrow ? 1 : .93;   // phones get the same low, tilted ellipse as desktop
   if (DEF.elev !== e0 || DEF.roll !== r0) { DEF.elev = e0; DEF.roll = r0; DEF.zoom = z0; if (!sized) { cam.elev = e0; cam.roll = r0; cam.zoom = z0; } } sized = true;
 }
 function proj(x, z) {
@@ -734,8 +763,8 @@ function draw() {
       let [x, y, far] = proj(R * Math.cos(a), R * Math.sin(a)); x = Math.max(34, Math.min(W - 34, x));
       const la = (far > R0 * .4 ? .72 : .95) * (1 - e * 2) * LR * Math.min(1, outer.dr * 1.2); if (la < .02) return;
       cxl.textAlign = 'center'; cxl.shadowColor = `rgba(${T.shadow},.9)`; cxl.shadowBlur = 8;
-      cxl.font = `500 ${narrow ? 12 : 13.5}px "Noto Sans TC","Noto Sans CJK TC",sans-serif`; cxl.fillStyle = `rgba(${T.ink},${la})`; cxl.fillText(ev.stage || ev.label, x, y);
-      cxl.font = `${narrow ? 9.5 : 10.5}px "IBM Plex Mono",monospace`; cxl.fillStyle = `rgba(${T.mute},${la * .85})`; cxl.fillText(`Day ${ev.day}`, x, y + (narrow ? 13 : 15));
+      cxl.font = `500 ${narrow ? 11 : 13.5}px "Noto Sans TC","Noto Sans CJK TC",sans-serif`; cxl.fillStyle = `rgba(${T.ink},${la})`; cxl.fillText(ev.stage || ev.label, x, y);
+      if (!narrow) { cxl.font = '10.5px "IBM Plex Mono",monospace'; cxl.fillStyle = `rgba(${T.mute},${la * .85})`; cxl.fillText(`Day ${ev.day}`, x, y + 15); }
       cxl.shadowBlur = 0; cxl.textAlign = 'left'; });
   }
   if (e > .02) drawTimeline(e);
@@ -834,7 +863,7 @@ function stopMusic() {
   setTimeout(() => { m.stop.forEach(n => { try { n.stop(); } catch (_) {} }); m.out.disconnect(); }, 2700);
 }
 const musBtn = document.getElementById('mus');
-function updMus() { musBtn.setAttribute('aria-pressed', musicWanted); musBtn.setAttribute('aria-label', musicWanted ? '音樂 開' : '音樂 關'); musBtn.textContent = innerWidth < 760 ? '♪' : musicWanted ? '♪ 音樂 開' : '♪ 音樂 關'; }
+function updMus() { musBtn.setAttribute('aria-pressed', musicWanted); const mm = document.getElementById('musM'); if (mm) { mm.setAttribute('aria-pressed', musicWanted); mm.setAttribute('aria-label', musicWanted ? '音樂 開' : '音樂 關'); } musBtn.setAttribute('aria-label', musicWanted ? '音樂 開' : '音樂 關'); musBtn.textContent = innerWidth < 760 ? '♪' : musicWanted ? '♪ 音樂 開' : '♪ 音樂 關'; }
 addEventListener('resize', updMus);
 musBtn.addEventListener('click', () => { musicWanted = !musicWanted; musicWanted ? startMusic() : stopMusic(); updMus(); });
 updMus();
@@ -1025,7 +1054,7 @@ function closePanel() {
 }
 document.getElementById('px').addEventListener('click', closePanel);
 scrim.addEventListener('click', () => { closePanel(); closeDrawer(); });
-addEventListener('keydown', e => { if (e.key === 'Escape') { if (voy) voyStop(); closePanel(); closeDrawer(); closeGuide(); closeFb(); }
+addEventListener('keydown', e => { if (e.key === 'Escape') { if (toolsEl.classList.contains('open')) setMenu(false); if (voy) voyStop(); closePanel(); closeDrawer(); closeGuide(); closeFb(); }
   if (openGroup && panel.classList.contains('on') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && document.activeElement !== qEl) { const i = cardIdx + (e.key === 'ArrowRight' ? 1 : -1); if (i >= 0 && i < cardList.length) showVideo(i, true); } });
 function reopenFromHash() { const f = location.hash.match(/^#fav=([\w,-]+)$/); if (f) { shared = f[1].split(',').filter(id => VBY[id]); if (shared.length) setTimeout(() => openDrawer('shared'), 600); else shared = null; return; }
   const m = location.hash.match(/^#v=([\w-]{11})$/); if (!m) return; const v = VIDEOS.find(x => x.youtube_id === m[1]); if (v) setTimeout(() => openVideo(v, null), 700); }
@@ -1082,18 +1111,11 @@ function buildAbout(last, total) {
   const H = t => { const h = document.createElement('h3'); h.className = 'cap'; h.textContent = t; el.append(h); };
   const P = (t, c) => { const p = document.createElement('p'); p.textContent = t; if (c) p.className = c; el.append(p); return p; };
   const UL = items => { const u = document.createElement('ul'); items.forEach(t => { const li = document.createElement('li'); li.textContent = t; u.append(li); }); el.append(u); };
-  // 1 · why
+  // 1 · why — the words live in data/about.txt (# 標題　> 大字句　空行分段　換行照原樣), so they can be edited without touching code
   el = page('為什麼');
-  H('為什麼做這個');
-  P('選舉的結果，停在開票的那一晚。', 'lead');
-  P('但城市裡的日子，隔天還是照樣要過。');
-  P('我住在新北，工作一直在台北。每天的通勤，接送孩子中間空出來又接不上的時間，是我生活裡最常感到疲乏的地方。人到四十，我正站在轉職的路口；台北的老家，也到了要面對都更的年紀。');
-  P('說來慚愧，這些事以前我沒有真正關注過。直到一件一件落到自己身上，我才發現，我真的需要「陪伴」。');
-  P('所以我想把這段時間的影片，重新回放一次。有些當時沒有細看，有些根本沒有接觸到。這一次，我想像自己是那個曾經對「政策」冷感的人：一段影片，能不能讓我對一座城市，多一點想像？');
-  P('先從影音開始，之後再看情況加入文章。我希望洋流引起的聲量可以延續，社會上的對話也可以繼續。');
-  H('下一步是什麼？');
-  P('我還沒有答案。我想先從自己開始：從我生活的環境，從我切身遇到的處境，先跟自己對話。把以前不在乎的、不知道應該在乎的，一件一件記下來，也提醒自己別再錯過。');
-  P('這裡是我的肥皂箱，我先踏上第一步。', 'lead');
+  ABOUT_TXT.split(/\n\s*\n/).map(b => b.trim()).filter(Boolean).forEach(b => {
+    if (b.startsWith('# ')) H(b.slice(2).trim()); else if (b.startsWith('> ')) P(b.slice(2).replace(/\n>\s?/g, '').trim(), 'lead'); else P(b);
+  });
   if (FEEDBACK.action) { const fbL = document.createElement('p'); fbL.className = 'invite'; fbL.append('如果你也有想被看見的事，不管站在哪一邊，');
     const fbA = document.createElement('button'); fbA.type = 'button'; fbA.textContent = '都歡迎留言給我 →'; fbA.onclick = () => openFb(null); fbL.append(fbA); el.append(fbL); }
   // 2 · how
@@ -1324,6 +1346,14 @@ document.getElementById('fbForm').addEventListener('submit', async e => {
   catch (_) { out.textContent = '沒有送出去，可能是網路的關係，等一下再試一次。'; }
   $('fbSend').disabled = false;
 });
+
+// ---------- phone menu ----------
+const toolsEl = document.querySelector('.tools'), menuBtn = document.getElementById('menuBtn'), musM = document.getElementById('musM');
+const setMenu = on => { toolsEl.classList.toggle('open', on); menuBtn.setAttribute('aria-expanded', on); };
+menuBtn.addEventListener('click', e => { e.stopPropagation(); setMenu(!toolsEl.classList.contains('open')); });
+toolsEl.querySelectorAll('nav .pill').forEach(b => b.addEventListener('click', () => { if (narrow) setMenu(false); }));
+addEventListener('pointerdown', e => { if (toolsEl.classList.contains('open') && !e.target.closest('.tools,#menuBtn')) setMenu(false); }, true);
+musM.addEventListener('click', () => musBtn.click());
 
 // ---------- 點標題：一切回到原點，重新開場 ----------
 function replay() {

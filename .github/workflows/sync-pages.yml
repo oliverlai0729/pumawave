@@ -1,0 +1,16 @@
+# main 一有新的 Commit，就把 main 原封不動複製到 gh-pages（網站從 gh-pages 發布）
+name: 同步到網站
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: git push --force origin HEAD:gh-pages
