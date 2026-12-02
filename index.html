@@ -94,6 +94,17 @@ body.intro:not(.armed) .skip{opacity:.55;animation:breathe 2.4s ease-in-out infi
 .tip span{font-family:var(--mono);font-size:11px;color:var(--mute);margin-left:8px}
 .scrim{position:fixed;inset:0;z-index:5;background:rgba(var(--deep),.35);opacity:0;pointer-events:none;transition:opacity .35s}
 .scrim.on{opacity:1;pointer-events:auto}
+.dscrim{background:rgba(var(--deep),.22);cursor:pointer}
+.drawer header .pill{white-space:nowrap}
+.drawer .grab{display:none}
+.dfold{position:absolute;left:-26px;top:50%;width:26px;height:88px;margin-top:-44px;border-radius:14px 0 0 14px;border:1px solid var(--line);border-right:0;background:rgba(var(--deep),.92);color:var(--ink);cursor:pointer;display:grid;place-items:center;box-shadow:-6px 0 18px rgba(0,0,0,.18)}
+.dfold svg{width:18px;height:18px}
+.dfold:hover{background:#db6a41}
+.dfold span{display:none}
+.drawer:not(.on) .dfold{opacity:0;pointer-events:none}
+.dfold{transition:opacity .3s}
+@media (max-width:760px){.dfold{left:auto;right:12px;top:auto;bottom:18px;margin:0;width:auto;height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);display:flex;gap:6px;align-items:center;font:14px var(--sans);background:rgba(var(--deep),.95);z-index:2}.dfold span{display:inline}}
+@media (max-width:760px){.drawer .grab{display:block;position:absolute;left:6px;top:50%;width:4px;height:56px;margin-top:-28px;border-radius:2px;background:rgba(255,255,255,.28)}}
 .panel{position:fixed;left:50%;top:50%;z-index:6;width:min(820px,calc(100% - 32px));max-height:min(90vh,900px);overflow-y:auto;
   background:var(--panel);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:22px;padding:28px 30px 30px;
   box-shadow:0 30px 80px rgba(0,0,0,.55);opacity:0;pointer-events:none;
@@ -127,6 +138,9 @@ body.intro:not(.armed) .skip{opacity:.55;animation:breathe 2.4s ease-in-out infi
 .panel .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .panel .tags span{font-size:12px;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--ink)}
 .panel .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:18px}
+.panel .links a.yt{grid-column:1/-1;background:#db6a41;border-color:transparent;color:#fff8f4;font-weight:500;min-height:50px;font-size:15px}
+.panel .links a.yt:hover{background:#e0763f}
+.pill.ytc{text-decoration:none;display:inline-flex;align-items:center;border-color:rgba(219,106,65,.7)}
 .panel .links a{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;font-size:14px}
 .panel .links a:hover{border-color:rgba(255,255,255,.5)}
 .vlist{margin-top:20px;border-top:1px solid var(--line)}
@@ -149,6 +163,19 @@ body.tl .legend .key{opacity:0}
 .drawer header span{font:12px var(--mono);color:var(--mute)}
 .drawer .body{overflow-y:auto;padding:6px 14px 30px}
 .drawer .vlist{border:0;margin:0}
+.voice{margin:10px 4px 18px;padding:18px 18px 16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.voice .vk{font:12px var(--mono);letter-spacing:.14em;color:var(--mute)}
+.voice h3{margin:6px 0 4px;font:700 24px var(--serif);letter-spacing:.04em}
+.voice .vn{font-size:13px;color:var(--mute)} .voice .vn b{font:600 17px var(--mono);color:var(--ink);margin:0 3px}
+.voice .vbar{display:flex;gap:2px;height:6px;margin:12px 0 14px}.voice .vbar i{border-radius:2px;background:rgba(255,255,255,.14)}.voice .vbar i.me{background:var(--accent)}
+.voice ol{list-style:none;margin:0;padding:0;counter-reset:v}
+.voice ol li{counter-increment:v;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.65;text-wrap:pretty}
+.voice ol li b{grid-row:span 2;align-self:start;margin-top:2px;padding:2px 10px;border-radius:999px;background:var(--brand);color:#fff;font-size:12px;font-weight:600;white-space:nowrap}
+.voice ol li strong{font-weight:600}
+.voice .vy{margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(252,234,139,.08)}
+.voice .vy p{margin:0 0 6px;font-size:13px;color:var(--mute)} .voice .vy p b{color:var(--accent);font-weight:600}
+.voice .vy ul{margin:0 0 10px;padding-left:18px;font-size:14px;line-height:1.7}
+.voice .vsrc{margin-top:10px;font-size:11.5px;color:var(--mute)} .voice .vsrc a{color:inherit}
 .about{padding:0 24px 40px !important;font-size:14.5px;line-height:1.85}
 .about h3{font-family:var(--serif);font-size:17px;margin:22px 0 6px}
 .about h3.cap{display:inline-block;font:500 13.5px var(--sans);letter-spacing:.08em;margin:26px 0 10px;padding:5px 16px;border-radius:999px;color:#fff8f4;background:linear-gradient(100deg,#db6a41 0%,#df7e2c 45%,#e6b881 100%);box-shadow:0 4px 14px rgba(219,106,65,.25)}
@@ -166,7 +193,8 @@ body.tl .legend .key{opacity:0}
 .about details.res summary::-webkit-details-marker{display:none}
 .about .result{margin-top:8px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.05)}
 .about .result b{font-family:var(--mono);font-weight:500}
-.apage p{white-space:pre-line}
+.apage p{white-space:pre-line;text-wrap:pretty;word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:760px){.about .lead{font-size:17px}}
 .about .lead{font-family:var(--serif);font-size:19px;line-height:1.7;margin:10px 0 6px;opacity:1}
 .about .ask{font-family:var(--serif);font-size:17px;margin-top:18px;opacity:1}
 .about p+p{margin-top:10px}
@@ -227,6 +255,18 @@ body.intro .cta,body.voyaging .cta,body.tl .cta{opacity:0;pointer-events:none;tr
 /* idle line rising from the sea */
 .quote{position:fixed;left:50%;top:clamp(160px,21vh,230px);transform:translate(-50%,10px);z-index:3;width:max-content;max-width:min(560px,86vw);text-align:center;opacity:0;pointer-events:none;transition:opacity 2.4s ease,transform 2.4s ease;background:none;border:0;color:var(--ink);cursor:pointer;font:inherit;padding:6px 10px}
 .quote.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+/* 接一滴: a line or a policy surfaces where the drop landed */
+.dcard{position:fixed;left:50%;top:50%;z-index:7;width:min(560px,88vw);transform:translate(-50%,-44%) scale(.96);opacity:0;pointer-events:none;padding:26px 28px 20px;border-radius:20px;background:var(--panel);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.35);text-align:center;transition:opacity .9s ease,transform 1.1s cubic-bezier(.22,.8,.3,1)}
+.dcard.on{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}
+.dcard .dt{display:inline-block;padding:3px 12px;border-radius:999px;font-size:12px;letter-spacing:.14em;background:var(--brand);color:#fff}
+.dcard .dt.g{background:var(--accent);color:#3a2410}
+.dcard q{display:block;margin:16px 0 10px;font:700 clamp(22px,2.4vw,30px)/1.55 var(--serif);letter-spacing:.04em;quotes:"「" "」";text-wrap:balance;word-break:keep-all}
+.dcard q.g{quotes:none}
+.dcard small{display:block;font-size:12.5px;color:var(--mute);letter-spacing:.05em;line-height:1.7}
+.dcard small.dn{margin-top:4px;font-size:11.5px}.dcard small.dn a{color:inherit}
+.dcard .dt.k{background:#7dbc91;color:#123e4a}
+.dcard .da a.pill{text-decoration:none}
+.dcard .da{display:flex;justify-content:center;gap:8px;margin-top:18px;flex-wrap:wrap}
 .quote q{display:block;font-family:var(--serif);font-size:clamp(17px,1.6vw,21px);line-height:1.7;quotes:"「" "」";text-shadow:0 2px 14px rgba(0,0,0,.35)}
 .quote small{display:block;margin-top:4px;font-size:12px;color:var(--mute);letter-spacing:.05em}
 .quote:hover small{color:var(--ink)}
@@ -244,6 +284,9 @@ body.voyaging .voy{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .voy .st b{color:var(--ink);font-weight:500;margin-right:8px}
 .voy button{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);cursor:pointer;font-size:15px}
 .voy button:hover{background:rgba(255,255,255,.16)}
+.voy .nx{width:auto;padding:0 18px 0 20px;border-radius:999px;background:#db6a41;border-color:transparent;font:500 15px var(--sans);display:flex;align-items:center;gap:6px}
+.voy .nx:hover{background:#e0763f}
+.voy .nx svg{width:16px;height:16px}
 .voy .bar{position:absolute;left:20px;right:20px;bottom:5px;height:2px;border-radius:1px;background:rgba(255,255,255,.12);overflow:hidden}
 .voy .bar i{display:block;height:100%;width:0;background:#df7e2c;transition:width .8s}
 body.voyaging .legend,body.voyaging .fact,body.voyaging .tools{opacity:0;pointer-events:none}
@@ -314,8 +357,24 @@ body.voyaging #pvlist{display:none}
   .tools nav{flex-direction:column;gap:6px;justify-content:stretch}
   .tools nav .pill{width:100%;text-align:left;min-height:42px;font-size:14px;padding:0 14px}
   #mus{display:none}
-  #reset{display:block}
+  #reset,#snd{display:block}
+  .tools .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .tools .chips .chip{min-height:34px}
+  .pill.ytc{justify-content:space-between;background:rgba(219,106,65,.85);border-color:transparent;color:#fff8f4}
 }
+
+/* city: the twelve districts */
+.citybar{position:fixed;left:50%;bottom:24px;transform:translate(-50%,12px);z-index:3;display:flex;align-items:center;gap:14px;opacity:0;pointer-events:none;transition:opacity .9s,transform .9s;max-width:calc(100% - 24px)}
+.citybar span{font-size:13px;color:var(--mute);text-shadow:0 1px 8px rgba(0,0,0,.3)}
+body.city .citybar{opacity:1;transform:translate(-50%,0);pointer-events:auto;transition-delay:.8s}
+body.city .cta,body.city .legend,body.city .fact,body.city .quote{opacity:0;pointer-events:none;transition-delay:0s}
+@media (max-width:760px){.citybar{flex-direction:column;gap:8px;bottom:18px;text-align:center}.citybar span{font-size:12px}}
+
+/* top bar folds away into one button */
+.tools .fold{min-width:40px;padding:0 12px;font-size:15px}
+.tools.folded .search,.tools.folded .chips,.tools.folded nav .pill:not(.fold){opacity:0;pointer-events:none;transform:translateY(-6px)}
+.tools .search,.tools .chips,.tools nav .pill{transition:opacity .35s ease,transform .35s ease}
+@media (max-width:760px){.tools .fold{display:none}}
 </style>
 </head>
 <body class="intro">
@@ -336,27 +395,32 @@ body.voyaging #pvlist{display:none}
     <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="搜尋標題、摘要、標籤" aria-label="搜尋影片"><span class="n" id="qn"></span></label>
     <div class="chips" id="chips" aria-label="影片形式"></div>
     <nav>
+      <button class="pill" id="aboutBtn" type="button">關於</button>
       <button class="pill" id="listBtn" type="button">清單</button>
       <button class="pill" id="guideBtn" type="button">導讀</button>
       <button class="pill" id="fbBtn" type="button">留言</button>
+      <a class="pill ytc" id="ytCh" href="https://www.youtube.com/@PumaShen" target="_blank" rel="noopener">YouTube 頻道 ↗</a>
       <button class="pill" id="mus" type="button" aria-pressed="true">♪ 音樂 開</button>
-      <button class="pill" id="aboutBtn" type="button">關於</button>
       <button class="pill" id="snd" type="button" aria-pressed="true">音效 開</button>
       <button class="pill" id="reset" type="button">回正視角</button>
+      <button class="pill fold" id="foldBtn" type="button" aria-expanded="true" title="收合上方選單">︿</button>
     </nav>
   </div>
 </div>
 
 <div class="legend" id="legend" aria-label="洋流"></div>
-<div class="cta" id="cta"><button class="go" id="voyBtn" type="button">▶ 從 Day 0 出發</button><button id="dropBtn" type="button"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3c3.5 4.6 6 8 6 11a6 6 0 0 1-12 0c0-3 2.5-6.4 6-11z" fill="currentColor"/></svg> 抽一顆水滴</button></div>
+<div class="cta" id="cta"><button class="go" id="voyBtn" type="button">▶ 自動輪播</button><button id="dropBtn" type="button"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3c3.5 4.6 6 8 6 11a6 6 0 0 1-12 0c0-3 2.5-6.4 6-11z" fill="currentColor"/></svg> 接一顆水滴</button></div>
+<div class="dcard" id="dcard" role="dialog" aria-live="polite" aria-label="接到的一滴"><span class="dt" id="dcT"></span><q id="dcQ"></q><small id="dcS"></small><small class="dn" id="dcN"></small><div class="da"><button class="pill yt" id="dcV" type="button">▶ 看這支影片</button><a class="pill" id="dcU" target="_blank" rel="noopener">出處 ↗</a><button class="pill" id="dcA" type="button">再接一顆</button><button class="pill" id="dcX" type="button" aria-label="關閉">✕</button></div></div>
 <button class="quote" id="quote" type="button" aria-live="polite"></button>
-<div class="voy" id="voy" role="region" aria-label="航程"><div class="day"><small>DAY</small><b>0</b></div><div class="st"></div><button class="pp" type="button" aria-label="暫停">❚❚</button><button class="nx" type="button" aria-label="下一支">›</button><button class="vx" type="button" aria-label="結束航程">✕</button><div class="bar"><i></i></div></div>
+<div class="voy" id="voy" role="region" aria-label="自動輪播"><div class="day"><small>DAY</small><b>0</b></div><div class="st"></div><button class="pp" type="button" aria-label="暫停">❚❚</button><button class="nx" type="button" aria-label="下一支">下一支<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button class="vx" type="button" aria-label="結束輪播">✕</button><div class="bar"><i></i></div></div>
+<div class="citybar" id="citybar"><button class="pill" id="cityBack" type="button">← 回到洋流</button><span>十二區，十二種聲音・板塊上是各區市民最在意的事・點一區，看市民說了什麼、伯洋怎麼回應</span></div>
 <div class="fact" id="fact"></div>
 <div class="tip" id="tip"></div>
 <div class="egg" id="egg" role="note"></div>
 <div class="skip" id="skip" aria-label="點一下開啟聲音"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
 
 <div class="scrim" id="scrim"></div>
+<div class="scrim dscrim" id="dscrim" aria-hidden="true"></div>
 <aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle" aria-hidden="true">
   <button class="x" id="px" type="button" aria-label="關閉">✕</button>
   <div class="media" id="pmedia"></div>
@@ -369,21 +433,21 @@ body.voyaging #pvlist{display:none}
   <div class="vlist" id="pvlist"></div>
 </aside>
 <aside class="drawer" id="about" aria-label="關於這個網站" aria-hidden="true">
-  <header><div><b>關於這個網站</b></div><button class="pill" id="ax" type="button">關閉</button></header>
+  <header><div><b>關於這個網站</b></div><button class="pill" id="ax" type="button"><span aria-hidden="true">✕</span> 回到主畫面</button></header>
   <div class="body about" id="aboutBody"></div>
 </aside>
 <aside class="drawer" id="drawer" aria-label="影片清單" aria-hidden="true">
-  <header><div><b>影片清單</b> <span id="dn"></span></div><button class="pill" id="dx" type="button">關閉</button></header>
+  <header><div><b>影片清單</b> <span id="dn"></span></div><button class="pill" id="dx" type="button"><span aria-hidden="true">✕</span> 回到主畫面</button></header>
   <div class="dtabs" id="dtabs"></div>
-  <div class="body"><div class="vlist" id="dlist"></div></div>
+  <div class="body"><div class="voice" id="dvoice" hidden></div><div class="vlist" id="dlist"></div></div>
   <div class="foot"><span id="dfoot">依日期排序・套用目前的搜尋與篩選</span><button class="pill" id="csv" type="button">下載 CSV</button><button class="pill" id="favAct" type="button" hidden></button></div>
 </aside>
 <aside class="drawer" id="guide" aria-label="導讀" aria-hidden="true">
-  <header><div><b>導讀・七段航程</b></div><button class="pill" id="gx" type="button">關閉</button></header>
+  <header><div><b>導讀・七段航程</b></div><button class="pill" id="gx" type="button"><span aria-hidden="true">✕</span> 回到主畫面</button></header>
   <div class="body about gd" id="guideBody"></div>
 </aside>
 <aside class="drawer" id="fb" aria-label="留言" aria-hidden="true">
-  <header><div><b>留言給整理的人</b></div><button class="pill" id="fbx" type="button">關閉</button></header>
+  <header><div><b>留言給整理的人</b></div><button class="pill" id="fbx" type="button"><span aria-hidden="true">✕</span> 回到主畫面</button></header>
   <form class="body about fbf" id="fbForm" novalidate>
     <p>看完有想法、想推薦值得收錄的影片或報導、發現哪裡寫錯，或只是想問一個問題，都歡迎。留言只有整理的人看得到。</p>
     <label for="fbType">想說的是</label>
@@ -419,11 +483,15 @@ function parseCSV(t) {
   if (f || row.length) { row.push(f); rows.push(row); }
   const h = rows.shift() || []; return rows.filter(r => r.length > 1).map(r => Object.fromEntries(h.map((k, j) => [k, r[j] ?? ''])));
 }
-const PERIOD = 64;   // every current turns at the same pace, so droplets of one stage stay lined up
+const PERIOD = 150;   // every current turns at the same pace, so droplets of one stage stay lined up
 const DAY0 = Date.UTC(2026, 4, 13), dayOf = s => Math.round((Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) - DAY0) / 864e5);
+// Taipei's twelve districts: outlines simplified from the national township boundaries (taiwan-atlas towns-10t, from government open data)
+const TPD = [["大安",[[121.5441,25.0449],[121.5577,25.0452],[121.5574,25.0294],[121.5526,25.0244],[121.5599,25.0175],[121.5659,25.0081],[121.5631,25.008],[121.5582,25.0122],[121.5524,25.0089],[121.5493,25.0098],[121.5441,25.008],[121.538,25.0084],[121.5361,25.013],[121.5217,25.028],[121.5243,25.0354],[121.5327,25.0337],[121.5332,25.0454]]],["文山",[[121.537,25.0113],[121.538,25.0084],[121.5441,25.008],[121.5493,25.0098],[121.5524,25.0089],[121.5582,25.0122],[121.5643,25.0078],[121.569,25.0095],[121.5723,25.0135],[121.5763,25.0142],[121.5804,25.0122],[121.5954,25.0155],[121.5975,25.013],[121.5959,25.0045],[121.5979,25.0042],[121.6005,25.0007],[121.5982,24.9945],[121.5991,24.9917],[121.6019,24.9905],[121.6019,24.988],[121.5998,24.9865],[121.6002,24.9769],[121.6051,24.9744],[121.6141,24.9736],[121.6192,24.9706],[121.6197,24.9672],[121.6169,24.9675],[121.6085,24.9632],[121.5971,24.9605],[121.5934,24.9642],[121.5857,24.9632],[121.5786,24.9666],[121.5746,24.9668],[121.573,24.9641],[121.5612,24.9647],[121.5532,24.979],[121.5539,24.9844],[121.5526,24.9867],[121.5508,24.9872],[121.549,24.9838],[121.5448,24.9838],[121.5439,24.9883],[121.5368,24.9887],[121.5371,24.9915],[121.535,24.9951],[121.5317,24.9905],[121.5306,24.9977],[121.5339,25.0036],[121.5318,25.0087]]],["信義",[[121.5659,25.0081],[121.5599,25.0175],[121.5526,25.0244],[121.5574,25.0294],[121.5577,25.0452],[121.5693,25.0492],[121.58,25.0495],[121.5808,25.0453],[121.5867,25.0415],[121.592,25.0313],[121.5867,25.0268],[121.5836,25.0189],[121.5781,25.0139],[121.5723,25.0135],[121.5716,25.0116]]],["萬華",[[121.5124,25.0218],[121.5084,25.0209],[121.4995,25.0114],[121.4928,25.0094],[121.4887,25.0156],[121.4887,25.0236],[121.4837,25.0347],[121.4841,25.0377],[121.4887,25.0425],[121.4966,25.0434],[121.5012,25.0459],[121.5046,25.0498],[121.5107,25.0483],[121.5042,25.0299],[121.509,25.025],[121.5123,25.024]]],["中正",[[121.5332,25.0454],[121.5327,25.0337],[121.5243,25.0354],[121.5217,25.028],[121.5366,25.0122],[121.537,25.0113],[121.5318,25.0087],[121.5265,25.0113],[121.5198,25.0192],[121.5124,25.0218],[121.5123,25.024],[121.509,25.025],[121.5042,25.0313],[121.5096,25.0473],[121.512,25.0499]]],["南港",[[121.5972,25.0144],[121.5953,25.0155],[121.5804,25.0122],[121.5781,25.0139],[121.5836,25.0189],[121.5867,25.0268],[121.592,25.0313],[121.5867,25.0415],[121.5808,25.0453],[121.5799,25.0529],[121.588,25.0555],[121.5925,25.0596],[121.5962,25.0585],[121.608,25.06],[121.6127,25.0643],[121.6199,25.0622],[121.6241,25.0561],[121.6235,25.055],[121.6205,25.0566],[121.621,25.0538],[121.6164,25.0507],[121.6163,25.0491],[121.6192,25.0433],[121.625,25.0377],[121.6295,25.0367],[121.6303,25.0351],[121.6335,25.0357],[121.6469,25.028],[121.6552,25.0275],[121.6605,25.0303],[121.6659,25.0299],[121.665,25.0248],[121.6628,25.0228],[121.6537,25.0244],[121.6462,25.0217],[121.643,25.0245],[121.6359,25.0233],[121.6324,25.0256],[121.6289,25.0199],[121.6234,25.0173],[121.6091,25.0208],[121.608,25.0194],[121.6042,25.0191],[121.6026,25.0151]]],["松山",[[121.5577,25.0452],[121.5438,25.0449],[121.5443,25.067],[121.5391,25.0688],[121.5387,25.0713],[121.5488,25.0711],[121.5524,25.073],[121.5526,25.0756],[121.5618,25.0725],[121.5691,25.0762],[121.5706,25.0757],[121.5722,25.0714],[121.5696,25.065],[121.5713,25.0532],[121.573,25.0517],[121.5799,25.0529],[121.58,25.0495],[121.5693,25.0492]]],["大同",[[121.5046,25.0498],[121.5063,25.054],[121.5054,25.0593],[121.5071,25.0702],[121.5047,25.0781],[121.5114,25.079],[121.5135,25.0808],[121.5141,25.0794],[121.5162,25.0802],[121.5225,25.0771],[121.519,25.0646],[121.5206,25.058],[121.5195,25.0492],[121.5174,25.0484],[121.512,25.0499],[121.509,25.0483]]],["中山",[[121.5438,25.0449],[121.5366,25.0448],[121.5186,25.0484],[121.5202,25.0511],[121.5206,25.058],[121.519,25.0646],[121.5198,25.0703],[121.5225,25.0771],[121.5251,25.0742],[121.5258,25.0751],[121.5243,25.0809],[121.5309,25.085],[121.5359,25.0901],[121.5415,25.0929],[121.545,25.0903],[121.5521,25.0924],[121.5535,25.0898],[121.5573,25.0878],[121.5578,25.0844],[121.5611,25.0843],[121.5642,25.079],[121.5704,25.077],[121.5725,25.0747],[121.5691,25.0762],[121.5618,25.0725],[121.5526,25.0756],[121.5524,25.073],[121.5488,25.0711],[121.5387,25.0713],[121.5391,25.0688],[121.5443,25.067]]],["內湖",[[121.5957,25.1141],[121.5984,25.1089],[121.6153,25.1039],[121.6219,25.0976],[121.6254,25.097],[121.6263,25.096],[121.6251,25.0937],[121.6286,25.0865],[121.6279,25.083],[121.6242,25.0803],[121.6238,25.0785],[121.6249,25.078],[121.6206,25.0731],[121.6215,25.0695],[121.6176,25.0676],[121.6179,25.0652],[121.6167,25.0658],[121.6161,25.0639],[121.6127,25.0643],[121.608,25.06],[121.5962,25.0585],[121.5925,25.0596],[121.5842,25.0538],[121.5719,25.052],[121.5696,25.065],[121.572,25.0698],[121.5715,25.0743],[121.5725,25.0747],[121.5704,25.077],[121.5642,25.079],[121.5611,25.0843],[121.5578,25.0844],[121.5573,25.0878],[121.5535,25.0898],[121.5521,25.0924],[121.5545,25.0927],[121.5588,25.0987],[121.5668,25.0991],[121.5703,25.1055],[121.5766,25.1069],[121.5791,25.1052],[121.5803,25.107],[121.5852,25.1085],[121.588,25.1138],[121.5937,25.1151]]],["士林",[[121.4911,25.0948],[121.4811,25.1008],[121.4665,25.1017],[121.4608,25.1043],[121.4572,25.1085],[121.4609,25.1162],[121.4669,25.1117],[121.4723,25.1107],[121.4871,25.115],[121.4921,25.1147],[121.495,25.1128],[121.4968,25.1088],[121.4973,25.0982],[121.5082,25.0958],[121.5171,25.0995],[121.5213,25.1069],[121.5212,25.1089],[121.5251,25.1114],[121.525,25.1161],[121.5235,25.1175],[121.5244,25.1196],[121.5265,25.1236],[121.5295,25.1243],[121.5311,25.1269],[121.5304,25.1342],[121.5315,25.1373],[121.5425,25.1426],[121.5458,25.1416],[121.5479,25.1434],[121.5495,25.1497],[121.5552,25.1591],[121.5606,25.1623],[121.5631,25.17],[121.561,25.1754],[121.565,25.1784],[121.568,25.1838],[121.567,25.1887],[121.5761,25.1953],[121.5791,25.1941],[121.5803,25.1953],[121.5837,25.1947],[121.5827,25.1931],[121.584,25.1889],[121.5821,25.1868],[121.5828,25.1843],[121.5809,25.1819],[121.5835,25.1769],[121.5773,25.17],[121.577,25.1671],[121.5788,25.1656],[121.5831,25.1658],[121.5878,25.163],[121.5898,25.1637],[121.5918,25.156],[121.5897,25.1521],[121.5936,25.1503],[121.5958,25.1434],[121.5985,25.1402],[121.6041,25.1362],[121.6057,25.1367],[121.6046,25.1308],[121.6078,25.1302],[121.6044,25.1259],[121.6016,25.1257],[121.596,25.1142],[121.5937,25.1151],[121.588,25.1138],[121.5852,25.1085],[121.5803,25.107],[121.5791,25.1052],[121.5766,25.1069],[121.5703,25.1055],[121.5668,25.0991],[121.5588,25.0987],[121.5545,25.0927],[121.545,25.0903],[121.5415,25.0929],[121.5383,25.0916],[121.5243,25.0809],[121.5251,25.0742],[121.5225,25.0771],[121.5162,25.0802],[121.5141,25.0794],[121.5135,25.0808],[121.5114,25.079],[121.5047,25.0781],[121.4997,25.0873]]],["北投",[[121.4588,25.1229],[121.4648,25.1242],[121.4657,25.1318],[121.4828,25.1502],[121.4875,25.1514],[121.4924,25.1604],[121.4985,25.1647],[121.5018,25.1693],[121.5026,25.1733],[121.5049,25.1732],[121.5057,25.1711],[121.5104,25.1694],[121.5135,25.171],[121.5198,25.1692],[121.5225,25.1744],[121.5217,25.1791],[121.5264,25.1831],[121.5335,25.1836],[121.5358,25.1867],[121.5411,25.1874],[121.5428,25.189],[121.5446,25.1955],[121.5526,25.1988],[121.5517,25.2033],[121.5551,25.2085],[121.5592,25.2102],[121.5627,25.2095],[121.5659,25.1999],[121.5699,25.1983],[121.5717,25.1955],[121.5761,25.1953],[121.567,25.1887],[121.568,25.1838],[121.565,25.1784],[121.561,25.1754],[121.5631,25.17],[121.5611,25.1633],[121.5552,25.1591],[121.5495,25.1497],[121.5479,25.1434],[121.5458,25.1416],[121.5425,25.1426],[121.54,25.1416],[121.5306,25.136],[121.5311,25.1269],[121.5295,25.1243],[121.5265,25.1236],[121.5244,25.1196],[121.5235,25.1175],[121.525,25.1161],[121.5251,25.1114],[121.5212,25.1089],[121.5213,25.1069],[121.5171,25.0995],[121.5082,25.0958],[121.5007,25.0967],[121.4973,25.0982],[121.4968,25.1088],[121.495,25.1128],[121.4921,25.1147],[121.489,25.1153],[121.4735,25.1108],[121.4689,25.1109],[121.4609,25.1162]]]];
+const TPC = [121.5615, 25.0855];
+let cityPin = null, PLATES = [], city = 0, cityT = 0, cityAge = 0, tpPin = null, sunAt = null, plateHover = null, placeSel = null;
 // fallback when data/about.txt can't be read (opening the file locally)
-let ABOUT_TXT = `# 為什麼做這個\n\n> 開票那一晚，民意交付了答案；隔天早上，城市一身冷汗醒來。\n\n（完整文字在 data/about.txt，上線後會自動讀取。）`;
-let VIDEOS = [], ORBITS = [], EVENTS = [], GROUPS = [], S = [], LASTDAY = 199, booted = false, PICKS = { voyage: [], quote: [], drop: [] }, RESULT = null, VBY = {};
+let ABOUT_TXT = `# 為什麼做這個\n\n> 開票那一晚，民意交付了答案；\n> 隔天，城市在一身冷汗中醒來。\n\n（完整文字在 data/about.txt，上線後會自動讀取。）`;
+let VIDEOS = [], ORBITS = [], EVENTS = [], GROUPS = [], S = [], LASTDAY = 199, booted = false, PICKS = { voyage: [], quote: [], drop: [] }, RESULT = null, VBY = {}, DIST = {}, DROPS = [];
 
 function init(v, o, ev, pk = []) {
   ORBITS = o.map((x, i) => ({ ...x, i, note: +x.note || 330, period: PERIOD }));
@@ -445,7 +513,11 @@ function init(v, o, ev, pk = []) {
   VIDEOS.forEach((v, k) => { v.idx = k; v.si = stageOf(v.day); });
   VBY = Object.fromEntries(VIDEOS.map(v => [v.youtube_id, v]));
   RESULT = EVENTS.find(e => e.stage === '開票') || EVENTS[EVENTS.length - 1];
-  PICKS = { voyage: [], quote: [], drop: [] };   // data/picks.csv: the curated voyage, idle lines and the random-droplet pool
+  PLATES = TPD.map(([name, pts], i) => {   // a plate per district; its videos are the ones whose title, tags or page title name the district
+    const c = [pts.reduce((a, p) => a + p[0], 0) / pts.length, pts.reduce((a, p) => a + p[1], 0) / pts.length];
+    return { name, c, i, ph: i * .83, lab: poleOf(pts), pts: pts.map(([x, y]) => [c[0] + (x - c[0]) * .94, c[1] + (y - c[1]) * .94]), vids: VIDEOS.filter(v => (v.title + ' ' + v.tags + ' ' + (v.note || '')).includes(name)), lift: 0 }; });
+  PICKS = { voyage: [], quote: [], drop: [] };
+  DROPS = DROPS.map(d => ({ ...d, v: VBY[d.youtube_id] })).filter(d => d.text);   // data/picks.csv: the curated voyage, idle lines and the random-droplet pool
   pk.forEach(p => { const v = VBY[p.youtube_id]; if (v && PICKS[p.kind]) PICKS[p.kind].push({ v, start: +p.start || 0, end: +p.end || 0, text: p.text }); });
   // stacking for timeline
   const perDay = {}; VIDEOS.forEach(v => { v.stack = perDay[v.day] = (perDay[v.day] || 0) + 1; });
@@ -455,6 +527,8 @@ async function load() {
   try {
     const [v, o, e] = await Promise.all(['videos', 'orbits', 'events'].map(n => fetch(`data/${n}.csv`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.text(); })));
     const pk = await fetch('data/picks.csv', { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').catch(() => '');
+    const dc = await fetch('data/districts.csv', { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').catch(() => ''); if (dc.trim()) parseCSV(dc).forEach(d => { DIST[d.district] = d; });
+    const dp = await fetch('data/drops.csv', { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').catch(() => ''); if (dp.trim()) DROPS = parseCSV(dp);
     const ab = await fetch('data/about.txt', { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').catch(() => ''); if (ab.trim()) ABOUT_TXT = ab.replace(/\r/g, '');
     init(parseCSV(v), parseCSV(o), parseCSV(e), parseCSV(pk));
   } catch (_) { document.getElementById('loader').classList.add('on'); }
@@ -497,7 +571,7 @@ let view = { yaw: cam.yaw, elev: cam.elev, roll: cam.roll, fit: 1, zm: 1 }, drif
 const touch = () => { if (drift > .001) { cam.yaw = view.yaw; cam.elev = view.elev; cam.roll = view.roll; drift = 0; } lastTouch = performance.now(); };
 let t = 0, speed = 0, hover = null, focusId = null, mode = 0, modeT = 0, matchSet = null;
 // opening: light (0–1.8s) → currents converge one by one (1.6–4.7s) → droplets (3–5.3s) → labels and UI (4.2–5.4s)
-let intro = !reduce && !/#(v|fav)=/.test(location.hash) && !/nointro/.test(location.search), introT = 0;   // ?nointro skips the opening
+let intro = !reduce && !/#(v=|fav=|city)/.test(location.hash) && !/nointro/.test(location.search), introT = 0;   // ?nointro skips the opening
 const iclamp = (a, b) => Math.max(0, Math.min(1, (introT - a) / (b - a)));
 const ringRev = i => intro ? ease(iclamp(1.6 + i * .22, 3.6 + i * .22)) : 1;
 const dropRev = i => intro ? ease(iclamp(2.8 + i * .08, 3.8 + i * .08)) : 1;
@@ -598,6 +672,7 @@ function drawMotif(kind, x, y, a, sz) {
 const RIDGE = [[121.55,24.85],[121.35,24.40],[121.15,23.90],[121.00,23.40],[120.88,22.80],[120.82,22.30]], TAIPEI = [121.56, 25.04], ICX = 120.98, ICY = 23.62;
 const IEL = .9;   // the island keeps its own, steeper view than the sea so Taiwan stays recognisable
 function drawIsland(e, tx0, ty0) {
+  const IA = intro ? ease(iclamp(.8, 2.8)) : 1; cx2.globalAlpha = IA;   // the island surfaces after the light
   const L = narrow ? 46 : 64, cl = Math.cos(ICY * Math.PI / 180), s2 = L / 3.4;
   const k = R0 * .44 / 3.4 * cam.zoom * view.fit * view.zm, el = Math.max(IEL, view.elev), se = Math.sin(el), ce = Math.cos(el);
   const ro = view.roll * (1 - e), cr = Math.cos(ro), sr = Math.sin(ro), [ox, oy] = proj(0, 0);
@@ -609,7 +684,7 @@ function drawIsland(e, tx0, ty0) {
   // outlying islands first: lower and smaller, same light
   const oa = Math.max(0, 1 - e * 2.5);   // the timeline shows Taiwan alone
   if (oa > 0) OUTLYING.forEach(o => { const ob = o.map(p => m(p, 0)), ot = o.map(p => m(p, TH * .55)), bp = poly(ob), tp = poly(ot);
-    cx2.save(); cx2.globalAlpha = oa; cx2.lineJoin = 'round'; cx2.strokeStyle = `rgba(${T.shallow},.22)`; cx2.lineWidth = 8 * (1 - e * .6); cx2.stroke(bp);
+    cx2.save(); cx2.globalAlpha = oa * IA; cx2.lineJoin = 'round'; cx2.strokeStyle = `rgba(${T.shallow},.22)`; cx2.lineWidth = 8 * (1 - e * .6); cx2.stroke(bp);
     cx2.fillStyle = T.side; for (let i = 0; i < ob.length; i++) { const j = (i + 1) % ob.length; cx2.beginPath(); cx2.moveTo(...ob[i]); cx2.lineTo(...ob[j]); cx2.lineTo(...ot[j]); cx2.lineTo(...ot[i]); cx2.closePath(); cx2.fill(); }
     cx2.fillStyle = T.top1; cx2.fill(tp); cx2.strokeStyle = T.coast; cx2.lineWidth = .9; cx2.stroke(tp); cx2.restore(); });
   OUT_SCREEN = OUTLYING.map(o => { const q = o.map(p => m(p, TH * .55)); return [q.reduce((s, v) => s + v[0], 0) / q.length, q.reduce((s, v) => s + v[1], 0) / q.length]; });
@@ -634,15 +709,66 @@ function drawIsland(e, tx0, ty0) {
   cx2.shadowColor = 'rgba(255,255,235,.55)'; cx2.shadowBlur = 14;
   cx2.strokeStyle = 'rgba(255,255,235,.16)'; cx2.lineWidth = R0 * .045 * (1 - e * .75);
   cx2.beginPath(); RP.forEach(([x, y], i) => i ? cx2.lineTo(x, y) : cx2.moveTo(x, y)); cx2.stroke(); cx2.shadowBlur = 0;
-  cx2.globalAlpha = .45; cx2.fillStyle = GRAIN; cx2.setTransform(1, 0, 0, 1, 0, 0); cx2.fillRect(0, 0, cv.width, cv.height); cx2.setTransform(DPR, 0, 0, DPR, 0, 0); cx2.globalAlpha = 1;
+  cx2.globalAlpha = .45 * IA; cx2.fillStyle = GRAIN; const keep = cx2.getTransform(); cx2.setTransform(1, 0, 0, 1, 0, 0); cx2.fillRect(0, 0, cv.width, cv.height); cx2.setTransform(keep); cx2.globalAlpha = IA;
   cx2.restore();
   cx2.strokeStyle = T.coast; cx2.lineWidth = 1.2; cx2.stroke(top);                                    // sandy coast
   const [tx, ty] = m(TAIPEI, TH);                                                                     // Taipei: the breathing marker invites a click
+  tpPin = e < .3 ? [tx, ty] : null; if (tpPin) sunAt = tpPin;
   cx2.fillStyle = `rgb(${T.pin})`; cx2.beginPath(); cx2.arc(tx, ty, 3.6, 0, 7); cx2.fill();
   if (!reduce && e < .5) { const b = (Math.sin(performance.now() / 700) + 1) / 2; cx2.strokeStyle = `rgba(${T.pin},${.3 + b * .4})`; cx2.lineWidth = 1.4; cx2.beginPath(); cx2.arc(tx, ty, 7 + b * 5, 0, 7); cx2.stroke(); }
   if (pulse > 0) { cx2.strokeStyle = `rgba(${T.ink},${pulse * .6})`; cx2.lineWidth = 2; cx2.beginPath(); cx2.arc(cx, cy, 30 + (1 - pulse) * 90, 0, 7); cx2.stroke(); }
   if (e < .5) { cxl.font = '500 12.5px "Noto Sans TC","Noto Sans CJK TC",sans-serif'; cxl.fillStyle = `rgba(${T.ink},${(1 - e * 2) * (intro ? ease(iclamp(3.9, 5)) : 1)})`; cxl.shadowColor = `rgba(${T.shadow},.8)`; cxl.shadowBlur = 6; cxl.fillText('台北', tx + 9, ty - 6); cxl.shadowBlur = 0; }
 }
+// ---------- city: twelve district plates floating in the same sea ----------
+// the point farthest from every border, so a district's name never sits on a boundary
+function poleOf(pts) {
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const inside = (x, y) => { let c = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const [xi, yi] = pts[i], [xj, yj] = pts[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+  const dseg = (x, y, [ax, ay], [bx, by]) => { const kx = .906, dx = (bx - ax) * kx, dy = by - ay, px = (x - ax) * kx, py = y - ay, t = Math.max(0, Math.min(1, (px * dx + py * dy) / (dx * dx + dy * dy || 1e-12))); return Math.hypot(px - t * dx, py - t * dy); };
+  let best = [(x0 + x1) / 2, (y0 + y1) / 2], bd = -1;
+  for (let i = 0; i <= 40; i++) for (let j = 0; j <= 40; j++) { const x = x0 + (x1 - x0) * i / 40, y = y0 + (y1 - y0) * j / 40; if (!inside(x, y)) continue;
+    let d = Infinity; for (let k = 0; k < pts.length; k++) d = Math.min(d, dseg(x, y, pts[k], pts[(k + 1) % pts.length])); if (d > bd) { bd = d; best = [x, y]; } }
+  return best;
+}
+function drawCity(ec) {
+  [cx2, cxl].forEach(c => { c.save(); c.globalCompositeOperation = 'destination-out'; c.fillStyle = `rgba(0,0,0,${Math.min(1, ec * 1.05)})`; c.fillRect(0, 0, W, H); c.restore(); });
+  const now = performance.now() / 1000, el = .98, se = Math.sin(el), ce = Math.cos(el);
+  const yaw = -.12 + (reduce ? 0 : .05 * Math.sin(now * .05)), cw = Math.cos(yaw), sw = Math.sin(yaw);
+  const zz = ease(Math.min(1, ec * 1.1)), pin = cityPin || [W / 2, H / 2];   // the city grows out of the Taipei marker
+  const SC = Math.min(W * (narrow ? .58 : .3), H * (narrow ? .4 : .38)) / .125 * (.1 + .9 * zz), OX = pin[0] + (W / 2 - pin[0]) * zz, OY = pin[1] + ((narrow ? H * .5 : H * .55) - pin[1]) * zz;
+  const P = (lon, lat, h) => { const x = (lon - TPC[0]) * .906, z = lat - TPC[1], rx = x * cw - z * sw, rz = x * sw + z * cw; return [OX + rx * SC, OY - rz * SC * se - h * ce, -rz]; };
+  // the six currents, pulled far out, still circling the city
+  S.forEach((s, i) => { const R = .16 + i * .02, pts = [];
+    for (let k = 0; k <= 96; k++) { const a = k / 96 * Math.PI * 2; pts.push(P(TPC[0] + R * Math.cos(a) / .906, TPC[1] + R * Math.sin(a), 0)); }
+    cx2.save(); cx2.globalAlpha = .3 * ec; cx2.strokeStyle = `rgb(${mix(s.o.c0, s.o.c1, .5)})`; cx2.lineWidth = narrow ? 1.6 : 2.2; cx2.setLineDash([18, 14]); cx2.lineDashOffset = -now * (8 + i * 2);
+    cx2.beginPath(); pts.forEach(([x, y], k) => k ? cx2.lineTo(x, y) : cx2.moveTo(x, y)); cx2.stroke(); cx2.restore(); });
+  const order = PLATES.map(p => [p, P(p.c[0], p.c[1], 0)[2]]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+  order.forEach(p => {
+    const k = city ? Math.max(0, Math.min(1, (cityAge - .9 - p.i * .14) / 2.2)) : 1, rise = ease(k), a = ec * Math.min(1, k * 2); if (a < .01) { p.path = null; return; }
+    p.lift += ((plateHover === p ? 1 : 0) - p.lift) * .12;
+    const yb = (1 - rise) * -60 + (reduce ? 0 : Math.sin(now * .35 + p.ph) * 2.5) + p.lift * 22, th = 6 + p.vids.length * .9, yt = yb + th;
+    const B = p.pts.map(q => P(q[0], q[1], yb)), Tp = p.pts.map(q => P(q[0], q[1], yt));
+    cx2.save(); cx2.globalAlpha = a; cx2.lineJoin = 'round';
+    cx2.fillStyle = `rgba(${T.shadow},.25)`; cx2.beginPath(); p.pts.forEach((q, i) => { const [x, y] = P(q[0], q[1], -4); i ? cx2.lineTo(x, y) : cx2.moveTo(x, y); }); cx2.closePath(); cx2.fill();   // its shadow on the water
+    const E = B.map((b, i) => i).sort((i, j) => (B[i][1] + B[(i + 1) % B.length][1]) - (B[j][1] + B[(j + 1) % B.length][1]));
+    cx2.fillStyle = T.side; E.forEach(i => { const j = (i + 1) % B.length; cx2.beginPath(); cx2.moveTo(B[i][0], B[i][1]); cx2.lineTo(B[j][0], B[j][1]); cx2.lineTo(Tp[j][0], Tp[j][1]); cx2.lineTo(Tp[i][0], Tp[i][1]); cx2.closePath(); cx2.fill(); });
+    const top = new Path2D(); Tp.forEach(([x, y], i) => i ? top.lineTo(x, y) : top.moveTo(x, y)); top.closePath(); p.path = top;
+    const xs = Tp.map(q => q[0]), ys = Tp.map(q => q[1]), g = cx2.createLinearGradient(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys));
+    g.addColorStop(0, p.lift > .05 ? '#fcea8b' : T.top0); g.addColorStop(1, p.lift > .05 ? '#e6b881' : T.top1);
+    cx2.fillStyle = g; cx2.fill(top); cx2.strokeStyle = T.coast; cx2.lineWidth = 1 + p.lift; cx2.stroke(top); cx2.restore();
+    const [lx, ly] = P(p.lab[0], p.lab[1], yt); p.sx = lx; p.sy = ly;
+    cxl.save(); cxl.globalAlpha = a; cxl.textAlign = 'center'; cxl.shadowColor = `rgba(${T.shadow},.9)`; cxl.shadowBlur = 6;
+    cxl.font = `500 ${narrow ? 11.5 : 13.5}px "Noto Sans TC","Noto Sans CJK TC",sans-serif`; cxl.fillStyle = `rgba(${T.ink},.96)`; cxl.fillText(p.name, lx, ly);
+    cxl.font = `600 ${narrow ? 10 : 11}px "Noto Sans TC","Noto Sans CJK TC",sans-serif`; cxl.fillStyle = `rgba(${T.ink},.85)`; cxl.fillText(DIST[p.name] ? DIST[p.name].i1 : `${p.vids.length} 支`, lx, ly + (narrow ? 12 : 14)); cxl.restore();
+  });
+  PLATES._order = order;
+}
+function cityPick(x, y) { const o = PLATES._order || []; for (let i = o.length - 1; i >= 0; i--) if (o[i].path && cx2.isPointInPath(o[i].path, x * DPR, y * DPR)) return o[i]; return null; }
+const nearPin = (x, y) => tpPin && !mode && !city && booted && !intro && Math.hypot(tpPin[0] - x, tpPin[1] - y) < (narrow ? 24 : 16);
+function enterCity() { if (voy) voyStop(); closePanel(); closeDrawer(); closeAbout(); closeGuide(); closeFb(); hideQuote(); showEgg(-1); setHover(null, -1, -1); cityPin = tpPin ? [...tpPin] : [W / 2, H * .5]; city = 1; cityAge = 0; ping(ORBITS[0]); }
+function exitCity() { if (!city) return; city = 0; plateHover = null; tip.style.opacity = 0; cv.classList.remove('hot'); lastTouch = performance.now(); }
+function openPlace(p) { placeSel = p; dTab = 'place'; openDrawer(); }
+function tipAt(b, s, x, y) { tip.textContent = ''; const B = document.createElement('b'), Sp = document.createElement('span'); B.textContent = b; Sp.textContent = s; tip.append(B, Sp); tip.style.left = x + 'px'; tip.style.top = y + 'px'; tip.style.opacity = 1; }
 // crepuscular rays falling on the island from high up-left; they stay as a faint glow after the opening
 // light: wide warm haze, cream beams and a few bright cores, each fading in on its own beat; dust drifts in the shafts
 const RAYS = [[-.9, 2.6, 0, 0], [.55, 3.0, 2.4, 0], [-.1, 2.2, 4.4, 0],
@@ -654,23 +780,23 @@ function drawRays(e) {
   if (intro) { const vA = .6 * (1 - ease(iclamp(0, 3.4))); if (vA > .01) { cx2.fillStyle = `rgba(${T.shadow},${vA})`; cx2.fillRect(0, 0, W, H); } }
   const a0 = (intro ? 1 - .85 * ease(iclamp(4.6, 7.6)) : .15) * (1 - e);
   if (a0 < .01) return;
-  const px = planet.x, py = planet.y, R = R0 * view.zm, sx = px - W * .16, sy = -H * .45, now = performance.now() / 1000;
+  const R = R0 * view.zm, px = sunAt ? sunAt[0] : planet.x, py = sunAt ? sunAt[1] - R * .1 : planet.y, sy = -H * .5, sx = px - (py - sy) * Math.tan(Math.PI / 6), now = performance.now() / 1000;   // the light lands near Taipei
   const rin = (k, i) => intro ? ease(iclamp(.15 + RAY_IN[k] + i * .12, 2.2 + RAY_IN[k] + i * .12)) : 1;
   cx2.save(); cx2.globalCompositeOperation = 'screen';
-  const pa = a0 * rin(1, 2), pool = cx2.createRadialGradient(px, py, 0, px, py, R * .45);   // light pooling on the island
+  const pa = a0 * rin(1, 2), pool = cx2.createRadialGradient(px, py, 0, px, py, R * .3);   // light pooling on the island
   pool.addColorStop(0, `rgba(255,244,214,${.42 * pa})`); pool.addColorStop(.6, `rgba(255,226,190,${.12 * pa})`); pool.addColorStop(1, 'rgba(255,226,190,0)');
-  cx2.fillStyle = pool; cx2.beginPath(); cx2.arc(px, py, R * .45, 0, 7); cx2.fill();
+  cx2.fillStyle = pool; cx2.beginPath(); cx2.arc(px, py, R * .3, 0, 7); cx2.fill();
   RAYS.forEach(([off, w, ph, k], i) => {
     const a = a0 * rin(k, i); if (a < .004) return;
-    const sw = .05 * Math.sin(now * .11 + ph), tx = px + (off + sw) * R * .22, ty = py + R * .2, dx = tx - sx, dy = ty - sy, L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L;
-    const ww = w * R * .07 * (1 + .1 * Math.sin(now * .4 + ph)), w0 = ww * (k ? .25 : .5), fl = .8 + .2 * Math.sin(now * .55 + ph * 2), A = RAY_A[k] * a * fl, c = RAY_TINT[k];
+    const sw = .04 * Math.sin(now * .11 + ph), tx = px + (off + sw) * R * .1, ty = py + R * .12, dx = tx - sx, dy = ty - sy, L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L;
+    const ww = w * R * .045 * (1 + .1 * Math.sin(now * .4 + ph)), w0 = ww * (k ? .12 : .22), fl = .8 + .2 * Math.sin(now * .55 + ph * 2), A = RAY_A[k] * a * fl, c = RAY_TINT[k];
     const g = cx2.createLinearGradient(sx, sy, tx, ty);
     g.addColorStop(0, `rgba(${c},0)`); g.addColorStop(.5, `rgba(${c},${A * .4})`); g.addColorStop(.86, `rgba(${c},${A})`); g.addColorStop(1, `rgba(${c},0)`);
     cx2.fillStyle = g; cx2.beginPath(); cx2.moveTo(sx + nx * w0, sy + ny * w0); cx2.lineTo(tx + nx * ww, ty + ny * ww); cx2.lineTo(tx - nx * ww, ty - ny * ww); cx2.lineTo(sx - nx * w0, sy - ny * w0); cx2.closePath(); cx2.fill();
   });
   const ma = a0 * (intro ? ease(iclamp(1.4, 3.6)) : 1);   // dust in the light, sinking slowly
   if (ma > .01 && !reduce) MOTES.forEach(([t0, u, ph, sp]) => {
-    const t = .4 + ((t0 + now * .006 * sp) % 1) * .58, ex = px + u * R * .2, ey = py + R * .2, x = sx + (ex - sx) * t + Math.sin(now * .3 + ph) * 6, y = sy + (ey - sy) * t;
+    const t = .4 + ((t0 + now * .006 * sp) % 1) * .58, ex = px + u * R * .1, ey = py + R * .12, x = sx + (ex - sx) * t + Math.sin(now * .3 + ph) * 6, y = sy + (ey - sy) * t;
     const al = ma * .55 * (.5 + .5 * Math.sin(now * .7 + ph)) * Math.sin(Math.PI * (t - .4) / .58);
     if (al < .01) return; cx2.fillStyle = `rgba(255,248,232,${al})`; cx2.beginPath(); cx2.arc(x, y, .7 + sp * .8, 0, 7); cx2.fill();
   });
@@ -739,7 +865,11 @@ function scene(e) {
 }
 function draw() {
   cx2.clearRect(0, 0, W, H); cxl.clearRect(0, 0, W, H);
-  const e = ease(modeT);
+  if (ease(cityT) > .985) { drawCity(1); focus(planet.x, planet.y, 1); return; }   // the city covers the sea: skip drawing what can't be seen
+  const ecz = ease(cityT), zoomOn = ecz > .002 && cityPin;
+  if (zoomOn) { const k = 1 + 5 * ecz; [cx2, cxl].forEach(c => { c.save(); c.translate(cityPin[0], cityPin[1]); c.scale(k, k); c.translate(-cityPin[0], -cityPin[1]); }); }   // diving toward Taipei
+  const e = ease(modeT), glide = modeT > .002 && modeT < .998;
+  if (glide) { const k = 1 + .7 * Math.sin(Math.PI * e); [cx2, cxl].forEach(c => { c.save(); c.translate(planet.x, planet.y); c.scale(k, k); c.translate(-planet.x, -planet.y); }); }   // gliding in
   const [ax0] = axis(); const tx0 = narrow ? ax0[0] : ax0[0] - 50, ty0 = narrow ? ax0[1] - 40 : ax0[1];
   S.forEach(s => { s.rev = ringRev(s.i); s.dr = dropRev(s.i); s.rr = s.r * (1 + .75 * (1 - s.rev)); });   // currents converge from far out
   const LR = intro ? ease(iclamp(3.9, 5.0)) : 1;
@@ -757,7 +887,7 @@ function draw() {
   const PX = planet.x, PY = planet.y;
   // labels: the stage names once, just outside the outer current. Counts and current names appear on hover.
   GROUPS.forEach(g => { g.lw = 0; });
-  if (e < .5 && S.length) { const outer = S[S.length - 1];
+  if (e < .5 && S.length && cityT < .02) { const outer = S[S.length - 1];
     EVENTS.forEach((ev, si) => {
       const a = si / EVENTS.length * Math.PI * 2 + t * (Math.PI * 2 / PERIOD), R = outer.rr * 1.1;
       let [x, y, far] = proj(R * Math.cos(a), R * Math.sin(a)); x = Math.max(34, Math.min(W - 34, x));
@@ -768,7 +898,10 @@ function draw() {
       cxl.shadowBlur = 0; cxl.textAlign = 'left'; });
   }
   if (e > .02) drawTimeline(e);
-  focus(PX, PY, e);
+  if (glide) [cx2, cxl].forEach(c => c.restore());
+  if (zoomOn) [cx2, cxl].forEach(c => c.restore());
+  const ec = ease(cityT); if (ec > .002) drawCity(ec);
+  focus(PX, PY, Math.max(e, ec));
 }
 function focus(PX, PY, e) {
   if (lowQ) { cv.style.webkitMaskImage = cv.style.maskImage = 'none'; return; }
@@ -874,6 +1007,7 @@ sndBtn.addEventListener('click', () => { soundOn = !soundOn; sndBtn.setAttribute
 const tip = document.getElementById('tip');
 const pts = new Map(); let drag = null, moved = 0, pinch0 = null;
 function pick(x, y) {
+  if (cityT > .3) return null;
   let best = null, bd = narrow ? 20 : 10;
   VIDEOS.forEach(v => { if (v.vx == null) return; if (matchSet && !matchSet.has(v) && modeT > .5) return; const d = Math.hypot(v.vx - x, v.vy - y); if (d < bd) { bd = d; best = v; } });
   if (best) return best;
@@ -889,7 +1023,7 @@ const md = d => `${+d.slice(5, 7)}/${+d.slice(8, 10)}`;
 // 211 受訪 videos share the title「日期｜受訪紀錄」; lists show their first two topic tags instead (the original title stays on the card)
 const dispTitle = v => v.format === '受訪' && /受訪[紀記]錄/.test(v.title) && v.tagsA.length ? '受訪｜' + v.tagsA.slice(0, 2).join('・') : v.title;
 const eggEl = document.getElementById('egg'); let eggHide = null;
-function eggAt(x, y) { if (modeT > .3 || !OUT_SCREEN.length) return -1; let best = -1, bd = narrow ? 26 : 20;
+function eggAt(x, y) { if (modeT > .3 || cityT > .3 || !OUT_SCREEN.length) return -1; let best = -1, bd = narrow ? 26 : 20;
   OUT_SCREEN.forEach(([ix, iy], i) => { if (!EGGS[i]) return; const d = Math.hypot(ix - x, iy - y); if (d < bd) { bd = d; best = i; } }); return best; }
 function showEgg(i) {
   clearTimeout(eggHide); if (i === eggOn) return; eggOn = i;
@@ -924,24 +1058,29 @@ cv.addEventListener('pointerdown', e => { hideQuote(); cv.setPointerCapture(e.po
 cv.addEventListener('pointermove', e => {
   if (pts.has(e.pointerId)) pts.set(e.pointerId, [e.clientX, e.clientY]);
   if (pinch0 && pts.size === 2) { const [a, b] = [...pts.values()]; cam.zoom = Math.max(.6, Math.min(1.9, pinch0.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch0.d)); return; }
-  if (drag && mode === 0) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; moved += Math.abs(dx) + Math.abs(dy);
+  if (drag && mode === 0 && !city) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; moved += Math.abs(dx) + Math.abs(dy);
     if (moved > 6) { touch(); vel.yaw = dx * .006; vel.elev = dy * .005; cam.yaw += vel.yaw; cam.elev = Math.max(.22, Math.min(1.5, cam.elev + vel.elev)); cv.classList.add('drag'); setHover(null, e.clientX, e.clientY); }
     drag = { x: e.clientX, y: e.clientY }; return; }
+  if (e.pointerType === 'mouse' && booted && city) { const p = cityPick(e.clientX, e.clientY); plateHover = p; cv.classList.toggle('hot', !!p);
+    if (p) tipAt(`${p.name}區`, `▶ ${p.vids.length} 支影片`, e.clientX, e.clientY - 10); else tip.style.opacity = 0; return; }
   if (e.pointerType === 'mouse' && booted) { const it = pick(e.clientX, e.clientY); setHover(it, e.clientX, e.clientY);
+    if (!it && nearPin(e.clientX, e.clientY)) { cv.classList.add('hot'); tipAt('台北市', '▶ 看十二個行政區', tpPin[0], tpPin[1]); }
     const ei = it ? -1 : eggAt(e.clientX, e.clientY); if (ei >= 0) { showEgg(ei); cv.classList.add('hot'); } else if (eggOn >= 0) { clearTimeout(eggHide); eggHide = setTimeout(() => showEgg(-1), 500); } }
 });
 const end = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch0 = null; cv.classList.remove('drag');
+  if (drag && moved < 6 && booted && city) { const p = cityPick(e.clientX, e.clientY); if (p) { plateHover = p; ping(ORBITS[p.i % ORBITS.length]); openPlace(p); } else exitCity(); drag = null; return; }
   if (drag && moved < 6 && booted) { const it = pick(e.clientX, e.clientY);
     const ei = it ? -1 : eggAt(e.clientX, e.clientY);
     if (ei >= 0) { showEgg(eggOn === ei && e.pointerType !== 'mouse' ? -1 : ei); }
     else if (it) { showEgg(-1); if (e.pointerType !== 'mouse') ping(it.o); it.vids ? openGroup_(it, null, [it.sx, it.sy]) : openVideo(it, [it.vx, it.vy]); }
+    else if (nearPin(e.clientX, e.clientY)) { showEgg(-1); enterCity(); }
     else if (onPlanet(e.clientX, e.clientY)) { showEgg(-1); togglePlanet(); } else { showEgg(-1); closePanel(); } }
   drag = null; };
 cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
 cv.addEventListener('pointerleave', () => { if (!drag) setHover(null, -1, -1); });
 cv.addEventListener('wheel', e => { e.preventDefault(); touch(); cam.zoom = Math.max(.6, Math.min(1.9, cam.zoom * Math.exp(-e.deltaY * .0012))); }, { passive: false });
 document.getElementById('reset').addEventListener('click', () => { camTarget = { ...DEF }; touch(); });
-function togglePlanet() { mode = mode ? 0 : 1; pulse = 1; closePanel(); setHover(null, -1, -1); if (mode) camTarget = { ...DEF }; }
+function togglePlanet() { if (city) return exitCity(); mode = mode ? 0 : 1; pulse = 1; closePanel(); setHover(null, -1, -1); if (mode) camTarget = { ...DEF }; }
 
 // ---------- card ----------
 const panel = document.getElementById('panel'), scrim = document.getElementById('scrim');
@@ -991,8 +1130,8 @@ function showVideo(i, autoplay) {
   if (v.summary) { d.append(v.summary); const sm = document.createElement('small'); sm.textContent = v.summary_src === '自撰' ? '摘要：整理者撰寫，依影片標題與說明欄' : '摘要：' + v.summary_src; d.append(sm); }
   const tg = $('ptags'); tg.textContent = ''; v.tagsA.forEach(x => { const s = document.createElement('span'); s.textContent = '#' + x; tg.append(s); });
   const L = $('plinks'); L.textContent = '';
-  [['在 YouTube 開啟', watchUrl(v)], ...(v.source_url && !/youtube\.com/.test(v.source_url) ? [['puma.taipei 原頁', v.source_url]] : [])].forEach(([lab, href]) => {
-    const a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = lab; const s = document.createElement('span'); s.textContent = '↗'; a.append(s); L.append(a); });
+  [['▶ 在 YouTube 觀看・支持原頻道', watchUrl(v), 'yt'], ['@PumaShen 頻道', 'https://www.youtube.com/@PumaShen?sub_confirmation=1'], ...(v.source_url && !/youtube\.com/.test(v.source_url) ? [['puma.taipei 原頁', v.source_url]] : [])].forEach(([lab, href, cls]) => {
+    const a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = lab; if (cls) a.className = cls; const s = document.createElement('span'); s.textContent = '↗'; a.append(s); L.append(a); });
   const fv = document.createElement('button'); fv.type = 'button'; const updF = () => { fv.textContent = isFav(v) ? '✓ 已在我的洋流' : '＋ 收進我的洋流'; fv.setAttribute('aria-pressed', isFav(v)); };
   updF(); fv.onclick = () => { toggleFav(v); updF(); ping(v.o); };
   const fbB = document.createElement('button'); fbB.type = 'button'; fbB.textContent = '對這支有話想說'; fbB.onclick = () => openFb(v);
@@ -1054,9 +1193,9 @@ function closePanel() {
 }
 document.getElementById('px').addEventListener('click', closePanel);
 scrim.addEventListener('click', () => { closePanel(); closeDrawer(); });
-addEventListener('keydown', e => { if (e.key === 'Escape') { if (toolsEl.classList.contains('open')) setMenu(false); if (voy) voyStop(); closePanel(); closeDrawer(); closeGuide(); closeFb(); }
+addEventListener('keydown', e => { if (e.key === 'Escape') { if (city && !sideOpen()) exitCity(); if (toolsEl.classList.contains('open')) setMenu(false); if (voy) voyStop(); closePanel(); closeDrawer(); closeGuide(); closeFb(); }
   if (openGroup && panel.classList.contains('on') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && document.activeElement !== qEl) { const i = cardIdx + (e.key === 'ArrowRight' ? 1 : -1); if (i >= 0 && i < cardList.length) showVideo(i, true); } });
-function reopenFromHash() { const f = location.hash.match(/^#fav=([\w,-]+)$/); if (f) { shared = f[1].split(',').filter(id => VBY[id]); if (shared.length) setTimeout(() => openDrawer('shared'), 600); else shared = null; return; }
+function reopenFromHash() { if (location.hash === '#city') { setTimeout(enterCity, 400); return; } const f = location.hash.match(/^#fav=([\w,-]+)$/); if (f) { shared = f[1].split(',').filter(id => VBY[id]); if (shared.length) setTimeout(() => openDrawer('shared'), 600); else shared = null; return; }
   const m = location.hash.match(/^#v=([\w-]{11})$/); if (!m) return; const v = VIDEOS.find(x => x.youtube_id === m[1]); if (v) setTimeout(() => openVideo(v, null), 700); }
 
 // ---------- search, filters, list ----------
@@ -1072,17 +1211,32 @@ qEl.addEventListener('input', applyFilter);
 const drawer = document.getElementById('drawer');
 let dTab = 'all', shared = null;
 function fillDrawer() {
-  const list = dTab === 'fav' ? FAV.map(id => VBY[id]).filter(Boolean) : dTab === 'shared' ? shared.map(id => VBY[id]).filter(Boolean) : matchSet ? VIDEOS.filter(v => matchSet.has(v)) : VIDEOS;
-  document.getElementById('dn').textContent = `${list.length} 支`;
+  const list = dTab === 'place' && placeSel ? placeSel.vids : dTab === 'fav' ? FAV.map(id => VBY[id]).filter(Boolean) : dTab === 'shared' ? shared.map(id => VBY[id]).filter(Boolean) : matchSet ? VIDEOS.filter(v => matchSet.has(v)) : VIDEOS;
+  document.getElementById('dn').textContent = dTab === 'place' && placeSel ? `相關影片 ${list.length} 支` : `${list.length} 支`;
   const tabs = document.getElementById('dtabs'); tabs.textContent = '';
-  [['all', '全部'], ['fav', `我的洋流 ${FAV.length}`], ...(shared ? [['shared', `朋友分享 ${shared.length}`]] : [])].forEach(([k, lab]) => {
+  [['all', '全部'], ...(placeSel ? [['place', `${placeSel.name}區 ${placeSel.vids.length}`]] : []), ['fav', `我的洋流 ${FAV.length}`], ...(shared ? [['shared', `朋友分享 ${shared.length}`]] : [])].forEach(([k, lab]) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = lab; b.setAttribute('aria-pressed', dTab === k); b.onclick = () => { dTab = k; fillDrawer(); }; tabs.append(b); });
+  const dv = document.getElementById('dvoice'), D = dTab === 'place' && placeSel ? DIST[placeSel.name] : null; dv.hidden = !D; dv.textContent = '';
+  if (D) {   // what the district's residents told the campaign, and what he answered at the 台北大洋流 stop
+    const el = (t, c, txt, par) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; (par || dv).append(e); return e; };
+    el('div', 'vk', '市長，你給我聽好了・市民的聲音'); el('h3', '', `${placeSel.name}區`);
+    const n = el('div', 'vn'); n.append('市民投稿'); el('b', '', (+D.posts).toLocaleString(), n); n.append(`次・佔全市 ${D.share}・最常見情緒：${D.mood}`);
+    const bar = el('div', 'vbar'); Object.values(DIST).forEach(x => { const i = el('i', x.district === placeSel.name ? 'me' : '', null, bar); i.style.flex = x.posts; });
+    const ol = el('ol'); [1, 2, 3].forEach(k => { const li = el('li', '', null, ol); el('b', '', D['i' + k], li); el('strong', '', D['k' + k], li); el('span', '', D['s' + k], li); });
+    const vy = el('div', 'vy'), pp = el('p', '', null, vy); pp.append('台北大洋流 '); el('b', '', D.voyage_date.slice(5).replace('-', '/').replace(/^0/, '').replace('/0', '/'), pp); pp.append(`｜${D.voyage} 開講的政見大秘寶`);
+    const ul = el('ul', '', null, vy); D.treasures.split('｜').forEach(t => el('li', '', t, ul));
+    const rv = VBY[D.voyage_video]; if (rv) { const b = el('button', 'pill', '▶ 看這場開講', vy); b.type = 'button'; b.onclick = () => { closeDrawer(); openVideo(rv, null); }; }
+    const src = el('div', 'vsrc'); src.append('資料：');
+    [['台北民意觀察室', 'https://puma.taipei/observatory'], ['台北大洋流政策圖卡', 'https://puma.taipei/taipei-current']].forEach(([t, u], i) => { if (i) src.append('、'); const a = el('a', '', t, src); a.href = u; a.target = '_blank'; a.rel = 'noopener'; });
+    src.append('（puma.taipei，CC BY 4.0）。投稿期間 2026.09.08–11.25。');
+  }
   const box = document.getElementById('dlist');
   listRows(box, list, k => { const v = list[k]; closeDrawer(); openVideo(v, null); }); drawer._list = list;
   if (!list.length && dTab === 'fav') { const e = document.createElement('p'); e.className = 'empty'; e.textContent = '還沒有收藏。打開任何一支影片，按「＋ 收進我的洋流」，就會出現在這裡。收藏只存在這台裝置的瀏覽器。'; box.append(e); }
   const foot = document.getElementById('dfoot'), csvB = document.getElementById('csv'), fa = document.getElementById('favAct');
   csvB.hidden = dTab !== 'all'; fa.hidden = dTab === 'all' || !list.length; foot.className = '';
   if (dTab === 'all') foot.textContent = '依日期排序・套用目前的搜尋與篩選';
+  else if (dTab === 'place') { foot.textContent = `標題、標籤或受訪頁面提到「${placeSel.name}」的影片，依日期排序`; fa.hidden = true; }
   else if (dTab === 'fav') { foot.textContent = '只存在這台裝置；分享連結可以傳給朋友'; fa.textContent = '複製分享連結'; fa.onclick = () => {
     const url = location.origin + location.pathname + '#fav=' + FAV.join(',');
     const done = () => { fa.textContent = '已複製 ✓'; setTimeout(() => { fa.textContent = '複製分享連結'; }, 2000); };
@@ -1114,23 +1268,25 @@ function buildAbout(last, total) {
   // 1 · why — the words live in data/about.txt (# 標題　> 大字句　空行分段　換行照原樣), so they can be edited without touching code
   el = page('為什麼');
   ABOUT_TXT.split(/\n\s*\n/).map(b => b.trim()).filter(Boolean).forEach(b => {
-    if (b.startsWith('# ')) H(b.slice(2).trim()); else if (b.startsWith('> ')) P(b.slice(2).replace(/\n>\s?/g, '').trim(), 'lead'); else P(b);
+    if (b.startsWith('# ')) H(b.slice(2).trim()); else if (b.startsWith('> ')) P(b.slice(2).replace(/\n>\s?/g, '\n').trim(), 'lead'); else P(b);
   });
   if (FEEDBACK.action) { const fbL = document.createElement('p'); fbL.className = 'invite'; fbL.append('如果你也有想被看見的事，不管站在哪一邊，');
     const fbA = document.createElement('button'); fbA.type = 'button'; fbA.textContent = '都歡迎留言給我 →'; fbA.onclick = () => openFb(null); fbL.append(fbA); el.append(fbL); }
   // 2 · how
   el = page('怎麼逛');
+  H('回到原頻道');
+  { const p = P('這裡所有影片都來自沈伯洋的 YouTube 頻道。看到喜歡的，到原頻道按讚、留言、訂閱，讓洋流繼續流。'); const a = document.createElement('a'); a.href = 'https://www.youtube.com/@PumaShen?sub_confirmation=1'; a.target = '_blank'; a.rel = 'noopener'; a.className = 'pill ytc'; a.textContent = 'YouTube @PumaShen ↗'; const w = document.createElement('p'); w.append(a); el.append(w); }
   H('這是什麼');
   P('個人整理的影音回顧，不是競選團隊的官方網站。從宣布參選、投票到選後的感謝祭，把沈伯洋公開的影片排成六條洋流；也想邀請立場不同的朋友，從一支影片開始認識他。');
   H('怎麼逛');
-  UL(['▶ 從 Day 0 出發：照時間順序自動播放精選片段，約 20 分鐘', '抽一顆水滴：隨機一支輕鬆的日常影片', '導讀：七個階段各自發生了什麼、可以從哪幾支看起', '我的洋流：收藏喜歡的影片，也能複製成連結分享', '點台灣：切換成時間軸；點標題：重新開場', '停著不動一會兒，海面會浮出一句影片標題裡的話',
+  UL(['▶ 自動輪播：照時間順序，一支接一支播放精選片段，約 20 分鐘', '接一顆水滴：接住一句他說過的話、一則金句或一個有意思的政見，每則都附出處，能看影片的可以直接播', '城市板塊：點台北光點潛入十二區，看各區市民最在意的事、伯洋在台北大洋流怎麼回應', '導讀：七個階段各自發生了什麼、可以從哪幾支看起', '我的洋流：收藏喜歡的影片，也能複製成連結分享', '點台灣：切換成時間軸；點台灣上的「台北」光點：看十二個行政區；點標題：重新開場', '停著不動一會兒，海面會浮出一句影片標題裡的話',
     ...(FEEDBACK.action ? ['留言：想法、問題、推薦、指正，都可以'] : [])]);
   // 3 · data
   el = page('資料');
   H('資料來源');
   UL(['YouTube @PumaShen 頻道，以及 puma.taipei「每日受訪」', '標題與日期照原文；精選、導讀與自撰摘要由整理者挑選撰寫', '影片版權屬原頻道，本站只嵌入播放、不轉存']);
   H('更新紀錄');
-  UL([`2026-12-01　初版，收錄 ${total} 支影片（資料至 2026-11-30）`, '2026-12-01　加入航程、抽一顆水滴、導讀、我的洋流；選後的感謝祭成為「繼續出發」', '之後值得留下的影音，會陸續加進來']);
+  UL([`2026-12-01　初版，收錄 ${total} 支影片（資料至 2026-11-30）`, '2026-12-01　加入自動輪播、抽一顆水滴、導讀、我的洋流；選後的感謝祭成為「繼續出發」', '2026-12-02　城市板塊改為「十二區，十二種聲音」（資料：台北民意觀察室、台北大洋流政策圖卡）；抽一顆水滴改為「接一顆水滴」，收錄影片標題語錄 15、場合金句 19、政見 15，共 49 則，各附出處', '之後值得留下的影音，會陸續加進來']);
   if (last) {
     const det = document.createElement('details'); det.className = 'res'; const sum = document.createElement('summary'); sum.textContent = '投票結果'; det.append(sum); el.append(det);
     const box = document.createElement('div'); box.className = 'result';
@@ -1154,7 +1310,7 @@ function buildUI() {
   st.append('Day 0 宣布參選 → Day ', Object.assign(document.createElement('b'), { textContent: last ? last.day : '' }), ' 投票日｜收錄 ', Object.assign(document.createElement('b'), { textContent: total }), ' 支影片');
   // result line (fact)
   const f = document.getElementById('fact'); f.textContent = '';
-  buildAbout(last, total); buildGuide(); document.getElementById('voyBtn').hidden = !PICKS.voyage.length; document.getElementById('dropBtn').hidden = !PICKS.drop.length;
+  buildAbout(last, total); buildGuide(); document.getElementById('voyBtn').hidden = !PICKS.voyage.length; document.getElementById('dropBtn').hidden = !DROPS.length;
   const h = document.createElement('span'); h.className = 'hint'; h.textContent = '拖曳翻轉・滾輪縮放・點台灣切換時間軸'; f.append(h);
   const own = document.createElement('span'); own.className = 'src'; own.textContent = '個人整理，非競選團隊官方網站・影片版權屬原頻道'; f.append(own);
   // chips
@@ -1208,6 +1364,7 @@ const ytCmd = func => { const f = document.querySelector('#pmedia iframe'); if (
 // ---------- 航程: the curated clips in date order, one after another ----------
 const voyEl = document.getElementById('voy'); let voy = null;
 function voyStart(fromSi) {
+  exitCity();
   const L = PICKS.voyage.slice().sort((a, b) => a.v.day - b.v.day || a.v.idx - b.v.idx); if (!L.length) return;
   let i = 0; if (fromSi != null) { i = L.findIndex(p => p.v.si >= fromSi); if (i < 0) i = 0; }
   closeDrawer(); closeAbout(); closeGuide(); closeFb(); hideQuote(); if (mode) togglePlanet();
@@ -1244,7 +1401,7 @@ function voyNext() { if (!voy) return; if (voy.i < voy.L.length - 1) { voy.i++; 
 function voyPause() { if (!voy) return; voy.paused = true; clearTimeout(voy.timer); ytCmd('pauseVideo'); duck(false); voyBar(); }
 function voyEnd() {
   clearTimeout(voy.timer); voy.closing = true; closePanel(); voy.closing = false; focusId = null; setStage(6);
-  voy.paused = true; voyBar('航程到這裡。想再看哪一段，點任何一顆水滴。'); voy.timer = setTimeout(voyStop, 7000);
+  voy.paused = true; voyBar('輪播到這裡。'); { const a = document.createElement('a'); a.href = 'https://www.youtube.com/@PumaShen'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '到 YouTube 頻道看更多 ↗'; a.style.color = '#fcea8b'; voyEl.querySelector('.st').append(a); } clearTimeout(voy.timer); voy.timer = setTimeout(voyStop, 12000);
 }
 function voyStop() { if (!voy) return; clearTimeout(voy.timer); voy.closing = true; closePanel(); voy = null; focusId = null; document.body.classList.remove('voyaging'); setStage(null); lastTouch = performance.now(); }
 document.getElementById('voyBtn').addEventListener('click', () => voyStart());
@@ -1252,23 +1409,37 @@ voyEl.querySelector('.pp').addEventListener('click', () => { if (!voy) return; v
 voyEl.querySelector('.nx').addEventListener('click', voyNext);
 voyEl.querySelector('.vx').addEventListener('click', voyStop);
 
-// ---------- 抽一顆水滴: a droplet falls onto its current, then opens ----------
-let dropHist = [];
+// ---------- 接一滴: a droplet falls onto the sea; a line he said, or one of his ideas, surfaces ----------
+let dropHist = []; const dcard = document.getElementById('dcard');
+function closeDrop() { dcard.classList.remove('on'); }
 function dropOne() {
-  const P = PICKS.drop; if (!P.length) return;
-  let p; for (let k = 0; k < 10; k++) { p = P[Math.random() * P.length | 0]; if (!dropHist.includes(p.v)) break; }
-  dropHist = [p.v, ...dropHist].slice(0, Math.min(8, P.length - 1));
-  if (voy) voyStop(); closeDrawer(); closeAbout(); closeGuide(); closeFb(); closePanel(); hideQuote(); if (mode) togglePlanet(); audio();
-  const v = p.v, g = GROUPS.find(G => G.vids.includes(v)), ok = g && !g.hidden && g.sx > 0;
+  const P = DROPS; if (!P.length) return;
+  let p; for (let k = 0; k < 12; k++) { p = P[Math.random() * P.length | 0]; if (!dropHist.includes(p)) break; }
+  dropHist = [p, ...dropHist].slice(0, Math.min(10, P.length - 1));
+  if (voy) voyStop(); exitCity(); closeDrawer(); closeAbout(); closeGuide(); closeFb(); closePanel(); hideQuote(); closeDrop(); if (mode) togglePlanet(); audio();
+  const v = p.v, g = v && GROUPS.find(G => G.vids.includes(v)), ok = g && !g.hidden && g.sx > 0;
   const x = ok ? g.sx : W / 2, y = ok ? g.sy : H * .55;
-  if (reduce) return openVideo(v, [x, y]);
+  const show = () => {
+    const isG = p.type === '政見', T = document.getElementById('dcT'), Q = document.getElementById('dcQ');
+    T.textContent = p.type; T.className = 'dt' + (isG ? ' g' : p.type === '金句' ? ' k' : ''); Q.textContent = p.text; Q.className = isG ? 'g' : '';
+    document.getElementById('dcS').textContent = `${p.date.replace(/-/g, '.')}・${p.occasion}｜出處：${p.source}`;
+    const N = document.getElementById('dcN'); N.textContent = ''; N.hidden = !p.note;
+    if (p.note) { const a = document.createElement('a'); a.href = p.note_url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = p.note; N.append(a); }
+    const U = document.getElementById('dcU'); U.hidden = !p.url || p.type === '語錄'; U.href = p.url || '#'; U.textContent = p.type === '語錄' ? 'YouTube ↗' : '出處 ↗';
+    const bv = document.getElementById('dcV'); bv.hidden = !v; bv.textContent = v && v.format === '直播' ? '▶ 看這場直播' : '▶ 看這支影片'; bv.onclick = () => { closeDrop(); openVideo(v, [x, y]); };
+    dcard.classList.add('on'); if (v) ping(v.o);
+  };
+  if (reduce) return show();
   const d = document.createElement('div'); d.className = 'drop';
   d.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="24" aria-hidden="true"><path d="M12 2c3.8 5 6.5 8.6 6.5 12a6.5 6.5 0 0 1-13 0C5.5 10.6 8.2 7 12 2z" fill="currentColor"/></svg>';
   d.style.transform = `translate(${x}px,-40px)`; document.body.append(d);
   requestAnimationFrame(() => requestAnimationFrame(() => { d.style.transform = `translate(${x}px,${y}px)`; }));
-  setTimeout(() => { d.remove(); ['', ' b'].forEach(c => { const r = document.createElement('div'); r.className = 'ripple' + c; r.style.left = x + 'px'; r.style.top = y + 'px'; document.body.append(r); setTimeout(() => r.remove(), 1600); }); ping(v.o); }, 950);
-  setTimeout(() => openVideo(v, [x, y]), 1650);
+  setTimeout(() => { d.remove(); ['', ' b'].forEach(c => { const r = document.createElement('div'); r.className = 'ripple' + c; r.style.left = x + 'px'; r.style.top = y + 'px'; document.body.append(r); setTimeout(() => r.remove(), 1600); }); }, 950);
+  setTimeout(show, 1500);
 }
+document.getElementById('dcA').addEventListener('click', dropOne);
+document.getElementById('dcX').addEventListener('click', closeDrop);
+addEventListener('keydown', e => { if (e.key === 'Escape') closeDrop(); });
 document.getElementById('dropBtn').addEventListener('click', dropOne);
 
 // ---------- idle: a line from a video title rises from the sea ----------
@@ -1285,7 +1456,7 @@ function showQuote() {
 function hideQuote() { clearTimeout(quoteTimer); if (quoteEl.classList.contains('on')) quoteEl.classList.remove('on'); quoteAt = performance.now(); }
 quoteEl.addEventListener('click', () => { const v = quoteEl._v; hideQuote(); if (v) openVideo(v, null); });
 const sideOpen = () => panel.classList.contains('on') || document.querySelector('.drawer.on');
-function idleQuote(now) { if (quoteEl.classList.contains('on') && (sideOpen() || voy || mode)) hideQuote(); if (!booted || intro || mode || voy || reduce || sideOpen() || quoteEl.classList.contains('on')) return; if (now - Math.max(lastTouch, lastAct, quoteAt) > 20000) showQuote(); }
+function idleQuote(now) { if (quoteEl.classList.contains('on') && (sideOpen() || voy || mode || city)) hideQuote(); if (!booted || intro || mode || city || voy || reduce || sideOpen() || quoteEl.classList.contains('on')) return; if (now - Math.max(lastTouch, lastAct, quoteAt) > 20000) showQuote(); }
 
 // ---------- 我的洋流: favourites kept in this browser only ----------
 const FAV_KEY = 'puma-oshen-wave-fav'; let FAV = [];
@@ -1300,7 +1471,7 @@ const dateOfDay = d => new Date(DAY0 + d * 864e5).toISOString().slice(0, 10);
 function buildGuide() {
   const el = document.getElementById('guideBody'); el.textContent = '';
   const P = (t, c) => { const p = document.createElement('p'); p.textContent = t; if (c) p.className = c; el.append(p); return p; };
-  P('每一段從一個公開的里程碑開始。想從哪裡看起都可以；按「▶ 從這段出發」，就從這裡接著播精選片段。');
+  P('每一段從一個公開的里程碑開始。想從哪裡看起都可以；按「▶ 從這段開始輪播」，就從這裡接著播精選片段。');
   EVENTS.forEach((e, si) => {
     const vids = VIDEOS.filter(v => v.si === si); if (!vids.length) return;
     const endDay = e.end != null ? e.end : Math.max(...vids.map(v => v.day));
@@ -1313,7 +1484,7 @@ function buildGuide() {
     P(`這段共 ${vids.length} 支影片${by.length > 1 ? `，最多的是「${by[0][0].name}」${by[0][1]} 支` : ''}。`, 'stat');
     const ev = VBY[e.youtube_id], reps = [...new Set([...PICKS.voyage.filter(p => p.v.si === si).map(p => p.v), ...(ev ? [ev] : []), ...vids.filter(v => v.format === '長片')])].slice(0, 3);
     reps.forEach(v => { const b = document.createElement('button'); b.type = 'button'; b.className = 'pick'; const s = document.createElement('span'); s.textContent = md(v.date); const m = document.createElement('em'); m.textContent = dispTitle(v); b.append(s, m); b.onclick = () => { closeGuide(); openVideo(v, null); }; el.append(b); });
-    if (PICKS.voyage.some(p => p.v.si >= si)) { const g = document.createElement('button'); g.type = 'button'; g.className = 'pill go'; g.textContent = '▶ 從這段出發'; g.onclick = () => voyStart(si); el.append(g); }
+    if (PICKS.voyage.some(p => p.v.si >= si)) { const g = document.createElement('button'); g.type = 'button'; g.className = 'pill go'; g.textContent = '▶ 從這段開始輪播'; g.onclick = () => voyStart(si); el.append(g); }
   });
 }
 function closeGuide() { guideEl.classList.remove('on'); guideEl.setAttribute('aria-hidden', 'true'); document.getElementById('guideBtn').setAttribute('aria-pressed', 'false'); }
@@ -1347,17 +1518,39 @@ document.getElementById('fbForm').addEventListener('submit', async e => {
   $('fbSend').disabled = false;
 });
 
+document.getElementById('cityBack').addEventListener('click', exitCity);
+// ---------- drawers: tap the sea, swipe right, or Esc to get back ----------
+const dscrim = document.getElementById('dscrim');
+const closeSides = () => { closeDrawer(); closeAbout(); closeGuide(); closeFb(); };
+dscrim.addEventListener('click', closeSides);
+new MutationObserver(() => dscrim.classList.toggle('on', !!document.querySelector('.drawer.on'))).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+document.querySelectorAll('.drawer').forEach(d => {
+  const g = document.createElement('i'); g.className = 'grab'; g.setAttribute('aria-hidden', 'true'); d.append(g);
+  const fb = document.createElement('button'); fb.type = 'button'; fb.className = 'dfold'; fb.setAttribute('aria-label', '收合，回到主畫面'); fb.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>收合</span>'; fb.onclick = closeSides; d.append(fb);
+  let sx = 0, sy = 0, on = false;
+  d.addEventListener('touchstart', e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; on = true; }, { passive: true });
+  d.addEventListener('touchmove', e => { if (!on) return; const t = e.touches[0], dx = t.clientX - sx; if (dx > 0 && Math.abs(t.clientY - sy) < 60) d.style.transform = `translateX(${dx}px)`; }, { passive: true });
+  d.addEventListener('touchend', e => { if (!on) return; on = false; const t = e.changedTouches[0], dx = t.clientX - sx; d.style.transform = ''; if (dx > 80 && Math.abs(t.clientY - sy) < 60) closeSides(); });
+});
+// ---------- desktop: fold the top bar ----------
+const foldBtn = document.getElementById('foldBtn');
+const setFold = on => { toolsEl.classList.toggle('folded', on); foldBtn.textContent = on ? '☰ 選單' : '︿'; foldBtn.setAttribute('aria-expanded', !on); foldBtn.title = on ? '展開上方選單' : '收合上方選單'; try { localStorage.setItem('puma-fold', on ? '1' : ''); } catch (_) {} };
+foldBtn.addEventListener('click', () => setFold(!toolsEl.classList.contains('folded')));
 // ---------- phone menu ----------
+let _f0 = ''; try { _f0 = localStorage.getItem('puma-fold') || ''; } catch (_) {}
 const toolsEl = document.querySelector('.tools'), menuBtn = document.getElementById('menuBtn'), musM = document.getElementById('musM');
-const setMenu = on => { toolsEl.classList.toggle('open', on); menuBtn.setAttribute('aria-expanded', on); };
+const MENU_I = menuBtn.innerHTML, MENU_X = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+const setMenu = on => { toolsEl.classList.toggle('open', on); menuBtn.setAttribute('aria-expanded', on); menuBtn.setAttribute('aria-label', on ? '收合選單' : '選單'); menuBtn.innerHTML = on ? MENU_X : MENU_I; };
 menuBtn.addEventListener('click', e => { e.stopPropagation(); setMenu(!toolsEl.classList.contains('open')); });
 toolsEl.querySelectorAll('nav .pill').forEach(b => b.addEventListener('click', () => { if (narrow) setMenu(false); }));
 addEventListener('pointerdown', e => { if (toolsEl.classList.contains('open') && !e.target.closest('.tools,#menuBtn')) setMenu(false); }, true);
 musM.addEventListener('click', () => musBtn.click());
+if (_f0 && !narrow && innerWidth >= 760) setFold(true);
 
 // ---------- 點標題：一切回到原點，重新開場 ----------
 function replay() {
   if (voy) voyStop(); closePanel(); closeDrawer(); closeAbout(); closeGuide(); closeFb(); hideQuote(); showEgg(-1);
+  city = 0; cityT = 0; plateHover = null; placeSel = null; if (dTab === 'place') dTab = 'all';
   mode = 0; modeT = 0; focusId = null; document.querySelectorAll('#legend button').forEach(b => b.setAttribute('aria-pressed', 'false'));
   qEl.value = ''; fmtOn.clear(); document.querySelectorAll('#chips .chip').forEach(c => c.setAttribute('aria-pressed', 'false')); applyFilter();
   history.replaceState(null, '', location.pathname + location.search.replace(/[?&]nointro\b/, '').replace(/^&/, '?'));
@@ -1374,14 +1567,15 @@ function frame(now) {
   if (booted && !lowQ && !document.hidden && ft < 250) { ftAvg += (ft - ftAvg) * .05; slowFor = ftAvg > 26 ? slowFor + ft : 0;
     if (slowFor > 3000) { lowQ = true; cvb.style.display = 'none'; size(); } }
   if (booted) {
-    const want = reduce ? 0 : (hover ? .1 : panel.classList.contains('on') ? .2 : 1) * (mode ? 0 : 1);
+    const want = reduce ? 0 : (hover ? .1 : panel.classList.contains('on') ? .2 : 1) * (mode ? 0 : 1) * (city ? .3 : 1);
+    cityT += ((city ? 1 : 0) - cityT) * Math.min(1, dt * .75); if (city) cityAge += dt; document.body.classList.toggle('city', !!city);
     speed += (want - speed) * Math.min(1, dt * (hover ? 1.4 : .7)); t += dt * speed * .62;
-    modeT += ((mode ? 1 : 0) - modeT) * Math.min(1, dt * 3); document.body.classList.toggle('tl', mode === 1); pulse = Math.max(0, pulse - dt * 1.6);
+    modeT += ((mode ? 1 : 0) - modeT) * Math.min(1, dt * 1.5); document.body.classList.toggle('tl', mode === 1); pulse = Math.max(0, pulse - dt * 1.6);
     if (!drag) { cam.yaw += vel.yaw; cam.elev = Math.max(.22, Math.min(1.5, cam.elev + vel.elev)); vel.yaw *= .92; vel.elev *= .9;
       if (camTarget) { for (const k in camTarget) cam[k] += (camTarget[k] - cam[k]) * Math.min(1, dt * 2);
         if (Math.abs(cam.yaw - camTarget.yaw) + Math.abs(cam.elev - camTarget.elev) + Math.abs(cam.roll - camTarget.roll) + Math.abs(cam.zoom - camTarget.zoom) < .002) camTarget = null; } }
     if (drift < .002) td = 0;
-    const idle = now - lastTouch > 2600 && !drag && !pinch0 && !mode && !reduce;
+    const idle = now - lastTouch > 2600 && !drag && !pinch0 && !mode && !city && !reduce;
     if (idle) drift += (1 - drift) * Math.min(1, dt * .12); else if (mode || reduce) drift += (0 - drift) * Math.min(1, dt * 2);
     const still = hover || panel.classList.contains('on');
     tdRate += ((still ? 0 : 1) - tdRate) * Math.min(1, dt * (still ? 1.1 : .5)); td += dt * tdRate * drift;   // the sway clock only runs while drifting, so every drift starts from the straight-on view
